@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Planner dei pasti</title>
+<meta name="claude:search" content="Planner settimanale dei pasti in italiano: riempie da solo colazioni, spuntini, pranzi e cene con ricette bilanciate e di stagione. Si cambiano i pasti, si aggiungono ricette proprie, si segna cosa arriva nella cassetta di verdure e cosa c'è già in casa, si segue un meal prep facoltativo, si impostano dieta e ingredienti da evitare e si ottiene la lista della spesa. Fasce color radicchio e rosa, oggi in giallo, un piatto disegnato per ogni ricetta. Detto anche menu settimanale, meal planner, ricettario.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6d0f35">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pasti">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icona.png">
+<link rel="apple-touch-icon" href="icona.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--rad:light-dark(#6d0f35,#4a0a25);--bg:light-dark(#f9d3d9,#210812);--card:light-dark(#fff,#35101f);--ink:light-dark(#2b0615,#fbe6ea);--soft:light-dark(#7a4356,#d3a3b1);--line:light-dark(#efb3bf,#5a2237);--sun:#ffe14d;--btn:light-dark(#6d0f35,#f9d3d9);--btnink:light-dark(#fff,#3a0a1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Gabarito,Figtree,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:26px}h3{font-size:18px;line-height:1.2}p{margin:0}
+.in{max-width:1180px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--rad);color:#fff;padding-block:14px 26px}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin:0 -10px 22px}
+nav a{color:#fff;text-decoration:none;font-weight:600;padding:10px;border-radius:10px;min-height:44px}
+nav a[aria-current]{background:#fff;color:#6d0f35}
+.head{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between}
+.head p{margin-top:6px;color:#f9d3d9;max-width:62ch}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.b{font:600 16px/1.2 Figtree,system-ui,sans-serif;min-height:44px;padding:9px 16px;border-radius:12px;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer}
+button.pri{background:var(--btn);color:var(--btnink);border-color:var(--btn)}header button.pri{background:var(--sun);color:#2b0615;border-color:var(--sun)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #1f7ae0;outline-offset:2px}
+main{padding-block:22px 60px}
+#note{background:var(--sun);color:#2b0615;padding-block:10px}
+.day{display:grid;grid-template-columns:118px repeat(3,minmax(0,1fr));background:var(--card);border-radius:16px;margin-bottom:8px;overflow:hidden}
+.day>div{padding:14px 8px 14px 16px;align-self:center}.day>div span{display:block;color:var(--soft)}
+.day.now{background:var(--sun);color:#2b0615;margin-block:14px;padding-block:12px}.day.now>div span,.day.now .m small{color:#5c4a00}
+.day.old{opacity:.7}
+.m{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;align-items:center;padding:10px;border-radius:12px;min-height:76px}
+.m:hover{background:#0000000d}.m:focus-visible{outline:3px solid #1f7ae0;outline-offset:-3px}
+.m b{font-weight:600;line-height:1.25;display:block}.m small{display:block;font-size:14px;color:var(--soft)}
+.now .m{grid-template-columns:84px minmax(0,1fr)}.now .m b{font:700 19px/1.15 Gabarito,sans-serif}
+svg.pl{width:100%;display:block}
+.sec{margin-top:34px}.sec>p{color:var(--soft);max-width:68ch;margin-top:6px}
+.bal{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px 24px;margin-top:18px}
+.bal b{font:700 30px/1 Gabarito,sans-serif}.bal i{display:block;height:10px;border-radius:5px;background:var(--line);margin:8px 0 5px;overflow:hidden}.bal i u{display:block;height:100%;background:var(--btn)}
+.bal small{font-size:14px;color:var(--soft)}
+input:not([type=checkbox]),select,textarea{font:16px/1.4 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--soft);border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
+label{font-weight:600}label input:not([type=checkbox]),label select,label textarea{margin-top:5px;display:block;font-weight:400}
+input[type=checkbox]{width:22px;height:22px;accent-color:#a3164f;flex:none;margin:0}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400;cursor:pointer}
+.filt{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:10px;align-items:end;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.grid .m{background:var(--card);grid-template-columns:76px minmax(0,1fr);padding:14px}.grid .off{opacity:.5}
+.shop{columns:320px 3;column-gap:28px}.shop section{break-inside:avoid;margin-bottom:26px}
+.shop .ck{border-bottom:1px solid var(--line)}.shop .ck span{flex:1}.shop .ck em{font-style:normal;color:var(--soft);white-space:nowrap}.shop :checked~*{text-decoration:line-through;opacity:.55}
+.pref{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px 40px;max-width:1000px}
+.sn{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:0 6px;align-items:center;padding:0 10px 8px;font-size:15px}.sn span{color:var(--soft);margin-right:4px}.sn button{border:0;padding:6px 8px;font-size:15px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;text-align:start}.now .sn span{color:#5c4a00}
+.box{background:var(--card);border-radius:16px;padding:18px 16px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}.box div{flex:1 1 260px}.box p{color:var(--soft);margin-top:5px;max-width:75ch}.box b{color:var(--ink)}.bxs{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:0 14px;margin-top:6px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 16px}.duo .box div{flex-basis:200px}
+.tk{align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}.tk:last-child{border:0}.tk b{display:block;font-weight:600;line-height:1.3;color:inherit}.tk small{display:block;font-size:14px;color:var(--soft);line-height:1.4}.tk :checked~span{opacity:.55;text-decoration:line-through}.rem{background:var(--sun);color:#2b0615}.rem .tk{border-color:#d9b900}.rem .tk small{color:#5c4a00}.ses{background:var(--card);border-radius:16px;padding:20px;margin-bottom:20px;max-width:1000px}.ses>p{color:var(--soft);margin-top:5px}.ses h3{margin-top:22px}
+.diet{background:var(--card);border-radius:16px;padding:20px;margin-bottom:28px;display:grid;gap:14px;max-width:1000px}.diet p{color:var(--soft);max-width:72ch}.diet label{max-width:260px}.diet button[aria-pressed=true]{background:var(--sun);color:#2b0615;border-color:var(--sun)}
+.pref h3{margin-bottom:8px}.pref p{color:var(--soft);margin-top:6px;font-size:15px}
+table{border-collapse:collapse;width:100%}th{font-weight:600;text-align:start;font-size:15px}td{padding:0;text-align:center}td label{display:grid;place-items:center;min-height:44px}th.c{text-align:center}
+dialog{border:0;border-radius:20px;background:var(--card);color:var(--ink);padding:0;width:min(720px,calc(100vw - 20px));max-height:calc(100% - 20px)}
+dialog::backdrop{background:#2b0615b3}.dl{padding:20px clamp(16px,4vw,30px) 28px}
+.x{float:right;margin:-4px -4px 8px 12px}
+.top{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;margin-bottom:18px;clear:both}
+.top ul{list-style:none;padding:0;margin:10px 0 0}.top li b{font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:26px;margin-top:22px}
+.two ul{padding:0;list-style:none;margin:8px 0}.two ul li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:5px 0}.two ul em{font-style:normal;color:var(--soft);white-space:nowrap}
+.two ol{padding-left:22px;margin:8px 0}.two ol li{margin-bottom:8px}
+form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;clear:both}form>*{grid-column:span 6}form .h{grid-column:span 3}form .t{grid-column:span 2}
+.msg{background:var(--bg);border-radius:12px;padding:12px 14px}.hint{color:var(--soft);font-weight:400;font-size:14px;display:block}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#2b0615;color:#fff;border-radius:14px;padding:8px 10px 8px 18px;display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100vw - 24px);z-index:9;border:1px solid #ffffff40;min-height:52px}#toast[hidden]{display:none}#toast button{border:0;color:var(--sun);padding-inline:10px}
+@media(min-width:641px) and (max-width:900px){.day,.day.now{grid-template-columns:96px repeat(3,minmax(0,1fr))}.day .m,.now .m{grid-template-columns:minmax(0,1fr);align-content:start;align-self:start;gap:6px}.day .m svg{width:52px}.now .m svg{width:84px}}
+@media(max-width:640px){.sn{grid-column:auto}.sn span{width:100%;margin:4px 0 0}.head .row{gap:8px}.days{display:flex;flex-direction:column}.days .now~*{order:0}.days:has(.now) .old{order:1}nav{margin-inline:-6px;gap:0;justify-content:space-between}nav a{padding:12px 5px;font-size:14px}
+.day,.day.now{grid-template-columns:minmax(0,1fr);padding:6px 4px}.day>div{padding:8px 12px 2px;display:flex;gap:8px;align-items:baseline}.m{min-height:66px;padding-block:6px}.now .m{grid-template-columns:72px minmax(0,1fr)}
+.filt{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filt>:first-child{grid-column:1/-1}.two{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:104px minmax(0,1fr);gap:14px}.bal{grid-template-columns:repeat(2,minmax(0,1fr))}form .t{grid-column:span 3}form .t:first-of-type{grid-column:span 6}}
+</style></head><body>
+<header><div class="in"><nav aria-label="Sezioni"><a href="#settimana">Settimana</a><a href="#ricette">Ricette</a><a href="#spesa">Spesa</a><a href="#prep">Meal prep</a><a href="#preferenze">Preferenze</a></nav><div class="head" id="head"></div></div></header>
+<div id="note" hidden><div class="in"></div></div>
+<main class="in" id="main"></main>
+<dialog id="dlg" aria-label="Dettagli"></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+/* ---------- Ingredienti: chiave:nome:reparto:allergeni:tipo:colore:unità ----------
+reparti o ortofrutta, p banco pesce/carne, f frigo, c cereali e pane, d dispensa, b base
+allergeni G glutine, L latte, N frutta a guscio, E uova, S pesce, M crostacei/molluschi, C carne, A miele, O soia
+tipo v verdura, c cereale, p proteina, f frutta */
+const CAT=Object.fromEntries(`pasta:Pasta integrale:c:G:c:#e3b768:g
+farro:Farro perlato:c:G:c:#c99a5b:g
+orzo:Orzo perlato:c:G:c:#dcc092:g
+riso:Riso integrale a cottura rapida:c::c:#ecdcb4:g
+arborio:Riso per risotti:c::c:#f4ecd2:g
+couscous:Couscous integrale:c:G:c:#e8c46a:g
+quinoa:Quinoa:c::c:#e6cf9c:g
+polenta:Farina per polenta istantanea:c::c:#f6c431:g
+pane:Pane integrale:c:G:c:#b77a42:g
+avena:Fiocchi d'avena:c:G:c:#dcc195:g
+gallette:Gallette di riso:c::c:#efe4c8:g
+pangrattato:Pangrattato:c:G:::g
+patate:Patate:o::c:#f0cf6b:g
+carote:Carote:o::v:#f0862a:g
+sedano:Sedano:o::v:#a8cf6a:g
+cipolla:Cipolle:o::::pz
+aglio:Aglio (spicchi):o::::pz
+limone:Limoni:o::::pz
+spinaci:Spinaci:o::v:#2f7d3b:g
+insalata:Insalata mista:o::v:#7dbb42:g
+broccoli:Broccoli:o::v:#3c8f45:g
+zucca:Zucca:o::v:#f29a1f:g
+zucchine:Zucchine:o::v:#6fa544:g
+peperoni:Peperoni:o::v:#dd3a2a:g
+pomodorini:Pomodorini:o::v:#e0392b:g
+cetrioli:Cetrioli:o::v:#8cc56b:g
+melanzane:Melanzane:o::v:#5b2a66:g
+fagiolini:Fagiolini:o::v:#4f9a3d:g
+finocchi:Finocchi:o::v:#cfe3b0:g
+radicchio:Radicchio:o::v:#8e1746:g
+cimerapa:Cime di rapa:o::v:#3a7a34:g
+cavolonero:Cavolo nero:o::v:#24563a:g
+verza:Verza:o::v:#93bf62:g
+funghi:Funghi champignon:o::v:#b59475:g
+avocado:Avocado:o::::g
+basilico:Basilico:o::::q
+rosmarino:Rosmarino:o::::q
+passata:Passata di pomodoro:d::v:#cf2f20:g
+ceci:Ceci in barattolo (sgocciolati):d::p:#e2b562:g
+fagioli:Fagioli in barattolo (sgocciolati):d::p:#a5503f:g
+faginieri:Fagioli neri in barattolo (sgocciolati):d::p:#3a2530:g
+lenticchie:Lenticchie in barattolo (sgocciolate):d::p:#8a5a34:g
+piselli:Piselli surgelati:f::p:#7cc142:g
+tofu:Tofu al naturale:f:O:p:#f6eeda:g
+salmone:Salmone:p:S:p:#f58b6a:g
+merluzzo:Merluzzo:p:S:p:#f7f1ea:g
+orata:Orata (filetti):p:S:p:#e9dcd6:g
+platessa:Platessa (filetti):p:S:p:#f6ebdf:g
+sgombro:Sgombro (filetti):p:S:p:#8fa3ad:g
+alici:Alici fresche:p:S:p:#9fb2bb:g
+gamberi:Gamberi sgusciati:p:M:p:#f79a7d:g
+seppie:Seppie:p:M:p:#f3e6ea:g
+pollo:Petto di pollo:p:C:p:#eac08e:g
+tacchino:Fesa di tacchino:p:C:p:#e3b48c:g
+manzo:Manzo magro:p:C:p:#8a3b30:g
+macinato:Macinato magro di manzo:p:C:p:#8f4131:g
+maiale:Lonza di maiale:p:C:p:#dda184:g
+uova:Uova:f:E:p:#ffce3a:pz
+ricotta:Ricotta:f:L:p:#fffaf0:g
+mozzarella:Mozzarella:f:L:p:#fffdf7:g
+crescenza:Crescenza:f:L:p:#fdf6e3:g
+feta:Feta:f:L:p:#fffdf5:g
+taleggio:Taleggio:f:L:p:#f6dfa4:g
+yogurt:Yogurt bianco:f:L:p:#fffdf8:g
+kefir:Kefir:f:L:p:#fffaf0:ml
+latte:Latte parzialmente scremato:f:L:p:#fffdf8:ml
+bevsoia:Bevanda di soia senza zuccheri:f:O:p:#f6ecd6:ml
+yogsoia:Yogurt di soia:f:O:p:#fbf3e2:g
+mela:Mele:o::f:#dd3b34:g
+banana:Banane:o::f:#ffd84d:g
+pera:Pere:o::f:#c9cf55:g
+kiwi:Kiwi:o::f:#8dbb3a:g
+frutta:Frutta fresca di stagione:o::f:#f2792b:g
+noci:Noci:d:N:::g
+mandorle:Mandorle:d:N:::g
+semi:Semi di zucca:d::::g
+chia:Semi di chia:d::::g
+cacao:Cacao amaro:d::::g
+marmellata:Confettura senza zuccheri aggiunti:d::::g
+miele:Miele:d:A:::g
+olive:Olive nere:d::::g
+capperi:Capperi:b::::q
+tahina:Tahina:d::::g
+tamari:Salsa tamari senza glutine:b:O:::q
+curry:Curry:b::::q
+cumino:Cumino e paprika:b::::q
+cannella:Cannella:b::::q
+origano:Origano:b::::q
+peperoncino:Peperoncino:b::::q
+olio:Olio extravergine d'oliva:b::::g
+pastaleg:Pasta di legumi:c::p:#d98a3d:g
+udon:Udon secchi:c:G:c:#f1e4c8:g
+basmati:Riso basmati:c::c:#f7f0dc:g
+naan:Naan:c:GL:c:#e3b574:g
+muesli:Muesli senza zuccheri aggiunti:c:GN:c:#c99a5b:g
+bietole:Bietole:o::v:#3f8a45:g
+porri:Porri:o::v:#a9cf83:g
+cappuccio:Cavolo cappuccio:o::v:#b5d08a:g
+cavoletti:Cavoletti di Bruxelles:o::v:#6fa04a:g
+barbabietole:Barbabietole:o::v:#8a1c4a:g
+carciofi:Carciofi:o::v:#7d8f55:g
+asparagi:Asparagi:o::v:#5fa04a:g
+rape:Rape:o::v:#e6d3e0:g
+topinambur:Topinambur:o::v:#d9c39a:g
+rucola:Rucola:o::v:#4f8f36:g
+ravanelli:Ravanelli:o::v:#d8335a:g
+primosale:Primo sale:f:L:p:#fffdf5:g
+granola:Granola senza zuccheri aggiunti:c:GN:c:#b9824a:g
+cavolfiore:Cavolfiore:o::v:#f0e6c0:g
+cicoria:Cicoria:o::v:#3a7a34:g
+prezzemolo:Prezzemolo:o::::q
+zenzero:Zenzero:o::::q
+arancia:Arance:o::f:#f58a1f:g
+mandarini:Mandarini:o::f:#f79b2e:g
+bosco:Frutti di bosco (anche surgelati):o::f:#7a2a6a:g
+pesche:Pesche:o::f:#f6a04d:g
+tofuv:Tofu vellutato:f:O:p:#fbf5e8:g
+edamame:Edamame sgusciati surgelati:f:O:p:#8dc050:g
+greco:Yogurt greco bianco:f:L:p:#fffdf8:g
+hummus:Hummus:f:::#e8cf9a:g
+tacchmac:Macinato di tacchino:p:C:p:#d9a07a:g
+secchi:Pomodori secchi:d::::g
+pesto:Pesto alla genovese:d:LN:::g
+cremamand:Crema di mandorle 100%:d:N:::g
+agave:Sciroppo d'agave:d::::g
+fondente:Cioccolato fondente 85%:d:LO:::g
+soia:Salsa di soia a ridotto contenuto di sale:b:GO:::q
+lievito:Lievito per dolci:b::::q
+caffe:Caffè:b::::q
+te:Tè verde:b::::q`.split('\n').map(l=>{const[k,n,w,a,t,c,u]=l.split(':');return[k,{n,w,a,t,c,u}]}));
+const G={L:'Legumi e tofu',P:'Pesce',B:'Carne bianca',U:'Uova',F:'Formaggi',R:'Carne rossa',K:'Colazione',M:'Spuntino'};
+const W={z:'Arriva con la cassetta',h:'Hai già in casa',o:'Ortofrutta',p:'Carne e pesce',f:'Frigo e surgelati',c:'Pane e cereali',d:'Dispensa',x:'Altro',b:'Da controllare in casa'};
+const S={'':"Tutto l'anno",i:'Autunno e inverno',e:'Primavera ed estate'};
+/* id|nome|gruppo|stagione|minuti|adatta a pranzo|ingredienti a testa|passaggi */
+const RAW=`l1|Pasta e fagioli|L||30||pasta80 fagioli150 carote60 sedano40 passata100 cipolla.25|Fai appassire cipolla, carota e sedano tritati con l'olio e un goccio d'acqua per 8 minuti./Unisci fagioli, passata e 350 ml d'acqua a testa. Dopo 5 minuti frulla un terzo della zuppa./Cuoci la pasta nella zuppa, mescolando spesso, e lascia riposare 5 minuti.
+l2|Zuppa di lenticchie e farro|L|i|35|p|farro80 lenticchie150 carote80 sedano60 passata80 cipolla.25|Soffriggi piano cipolla, carota e sedano a cubetti nell'olio per 5 minuti./Aggiungi farro, passata e 450 ml d'acqua a testa e cuoci 20 minuti./Unisci le lenticchie e cuoci altri 5 minuti.
+l3|Riso con piselli e verdure di stagione|L||30|p|riso80 piselli150 carote/zucchine200 cipolla.25|Lessa il riso per il tempo indicato sulla confezione./Intanto rosola la cipolla e le verdure a rondelle sottili con l'olio, poi unisci i piselli e mezzo bicchiere d'acqua per 8 minuti./Mescola tutto e completa con menta o basilico, se li hai.
+l4|Couscous con ceci, carote e spinaci|L||15|p|couscous80 ceci150 carote100 spinaci100 limone.5 cumino|Copri il couscous con pari peso d'acqua bollente e un coperchio per 5 minuti, poi sgranalo./Salta carote a listarelle, ceci e spezie per 6 minuti. Aggiungi gli spinaci finché appassiscono./Unisci al couscous e condisci con limone e olio.
+l5|Insalata di farro, fagioli e pomodorini|L|e|25|p|farro80 fagioli150 pomodorini150 cetrioli80 basilico|Lessa il farro, scolalo e raffreddalo sotto l'acqua./Taglia pomodorini e cetrioli e uniscili ai fagioli./Mescola, condisci con olio e basilico e lascia insaporire 5 minuti.
+l6|Curry di ceci e spinaci con riso|L||30|p|riso80 ceci150 spinaci150 passata100 cipolla.25 curry|Lessa il riso./Rosola la cipolla con olio e curry, poi unisci passata e ceci e cuoci 10 minuti./Aggiungi gli spinaci, falli appassire e servi sul riso.
+l7|Polenta con fagioli e cavolo nero|L|i|20||polenta80 fagioli150 cavolonero200 aglio1|Togli la costa al cavolo nero, taglialo e stufalo con olio e aglio per 10 minuti, coperto./Aggiungi i fagioli e poca acqua e cuoci altri 5 minuti./Prepara la polenta come indicato sulla confezione e servila sotto le verdure.
+l8|Pasta con cime di rapa e ceci|L|i|20|p|pasta80 ceci150 cimerapa200 aglio1 peperoncino|Lessa le cime di rapa 5 minuti, poi butta la pasta nella stessa acqua./Scalda olio, aglio e peperoncino con i ceci e schiacciane una parte./Scola pasta e verdura nella padella e manteca con poca acqua di cottura.
+l9|Bowl di quinoa, fagioli neri e avocado|L||20|p|quinoa80 faginieri150 carote120 insalata80 avocado50 limone.5|Sciacqua la quinoa e cuocila 15 minuti nel doppio del suo volume d'acqua./Grattugia le carote e taglia l'avocado, poi bagnalo con il limone./Componi la ciotola con insalata, quinoa, fagioli e verdure e condisci con l'olio.
+l10|Tofu saltato con broccoli e riso|L|i|30|p|riso80 tofu100 broccoli200 aglio1 tamari|Lessa il riso e, negli ultimi 4 minuti, i broccoli a cimette./Rosola il tofu a cubetti con olio e aglio finché è dorato./Unisci i broccoli, sfuma con la salsa tamari e servi con il riso.
+l11|Burger di lenticchie con insalata di carote|L||25|p|pane80 pangrattato20 lenticchie150 insalata80 carote120|Schiaccia le lenticchie ben scolate con il pangrattato e un pizzico di sale. Forma i burger./Cuocili in padella con l'olio, 4 minuti per lato./Servili con pane, insalata e carote grattugiate.
+l12|Pasta al ragù di lenticchie|L||30|p|pasta80 lenticchie150 passata150 carote50 sedano30 cipolla.25|Rosola cipolla, carota e sedano tritati con l'olio./Aggiungi lenticchie e passata e cuoci 15 minuti a fuoco basso./Condisci la pasta lessata al dente.
+l13|Hummus di ceci con pane e verdure crude|L||10|p|pane100 ceci150 carote120 insalata80 tahina10 limone.5|Frulla ceci, tahina, succo di limone, olio e 2 cucchiai d'acqua./Taglia le carote a bastoncini e condisci l'insalata./Servi con il pane tostato.
+l14|Tofu, zucchine e peperoni con quinoa|L|e|25|p|quinoa80 tofu100 zucchine120 peperoni120 origano|Cuoci la quinoa 15 minuti nel doppio del suo volume d'acqua./Griglia o rosola le verdure a fette per 10 minuti, poi il tofu./Mescola tutto con olio e origano.
+l15|Pasta con crema di fagioli e zucchine|L|e|20||pasta80 fagioli150 zucchine200 aglio1 basilico|Rosola le zucchine con olio e aglio per 8 minuti./Frulla metà delle zucchine con i fagioli e poca acqua di cottura./Condisci la pasta con crema, zucchine rimaste e basilico.
+l16|Riso con lenticchie e zucca|L|i|30|p|riso80 lenticchie150 zucca220 cipolla.25 rosmarino|Lessa il riso./Rosola cipolla e zucca a dadini con olio e rosmarino, aggiungi mezzo bicchiere d'acqua e cuoci 15 minuti./Unisci lenticchie e riso e scalda per 3 minuti.
+p1|Salmone al forno con patate e broccoli|P|i|40||patate200 salmone150 broccoli200 limone.25|Taglia le patate a spicchi, condiscile con metà dell'olio e infornale a 200 °C per 20 minuti./Aggiungi i broccoli a cimette e il salmone e cuoci altri 15 minuti./Servi con olio a crudo e limone.
+p2|Merluzzo al pomodoro e olive|P||25||pane100 merluzzo150 passata150 insalata80 olive20 capperi|Scalda la passata con olive e capperi per 8 minuti./Adagia il merluzzo, copri e cuoci 8-10 minuti, finché si sfalda./Servi con pane e insalata, con l'olio a crudo.
+p3|Spaghetti con alici e finocchi|P|i|25||pasta80 alici150 finocchi200 pangrattato10 aglio1|Affetta sottili i finocchi e stufali con olio, aglio e poca acqua per 12 minuti./Aggiungi le alici pulite e cuoci 3 minuti./Unisci la pasta al dente e completa con il pangrattato tostato.
+p4|Riso con gamberi e zucchine|P|e|30|p|riso80 gamberi150 zucchine200 aglio1 limone.25|Lessa il riso./Rosola le zucchine con olio e aglio per 7 minuti, poi unisci i gamberi per 3-4 minuti, finché sono rosa e opachi./Mescola con il riso e completa con la scorza di limone.
+p5|Orata al cartoccio con carote|P||35||pane100 orata150 carote150 insalata80 limone.25 rosmarino|Taglia le carote a nastri con il pelapatate e mettile sulla carta forno./Appoggia sopra il pesce con olio, limone e rosmarino e chiudi bene./Inforna a 190 °C per 20 minuti e servi con pane e insalata.
+p6|Sgombro alla piastra con pomodorini e pane|P|e|20||pane100 sgombro150 pomodorini200 origano|Condisci i pomodorini tagliati con olio e origano./Cuoci lo sgombro sulla piastra calda, prima dalla pelle, 4 minuti per lato./Servi con il pane tostato.
+p7|Couscous con merluzzo e pomodoro|P||25|p|couscous80 merluzzo150 passata120 carote100 cipolla.25 cumino|Rosola cipolla e carote a dadini, unisci passata e spezie e cuoci 10 minuti./Aggiungi il merluzzo a pezzi e cuoci altri 7 minuti./Servi sul couscous fatto rinvenire in acqua bollente per 5 minuti.
+p8|Platessa agli agrumi con quinoa e verdure di stagione|P||25|p|quinoa80 platessa150 spinaci/zucchine200 limone.5|Cuoci la quinoa 15 minuti nel doppio del suo volume d'acqua./Cuoci le verdure a pezzetti in padella con metà dell'olio finché sono tenere e tienile da parte./Nella stessa padella cuoci la platessa con il resto dell'olio e il limone, 3 minuti per lato, e servi insieme.
+p9|Insalata di seppie, patate e fagiolini|P|e|40|p|patate200 seppie150 fagiolini200 limone.25|Lessa le patate a cubetti per 5 minuti, aggiungi i fagiolini e cuoci altri 10./Taglia le seppie a listarelle e scottale in padella per 3-4 minuti./Mescola tutto tiepido con olio e limone.
+p10|Merluzzo con polenta e radicchio|P|i|25||polenta80 merluzzo150 radicchio160 aglio1|Stufa il radicchio a strisce con olio e aglio per 6 minuti e mettilo da parte./Nella stessa padella cuoci il merluzzo coperto per 8-10 minuti./Prepara la polenta come indicato sulla confezione e servi insieme.
+p11|Pasta con salmone fresco e verdure di stagione|P||25||pasta80 salmone150 spinaci/zucchine200 limone.25|Cuoci le verdure a pezzetti in padella con l'olio finché sono tenere./Aggiungi il salmone a cubetti e cuoci 5 minuti. Intanto lessa la pasta./Unisci la pasta con poca acqua di cottura e la scorza di limone.
+b1|Pollo al limone con riso e verdure di stagione|B||30|p|riso80 pollo100 spinaci/zucchine200 limone.5|Lessa il riso./Cuoci le verdure a pezzetti in padella con metà dell'olio finché sono tenere e tienile da parte./Cuoci il pollo a bocconcini con il resto dell'olio per 8 minuti, finché non è più rosa all'interno. Sfuma con il limone e servi con riso e verdure.
+b2|Couscous con pollo al curry e peperoni|B|e|25|p|couscous80 pollo100 peperoni200 cipolla.25 curry|Rosola cipolla e peperoni a listarelle con l'olio per 10 minuti./Unisci pollo a bocconcini e curry e cuoci 8 minuti, finché il pollo è ben cotto./Servi sul couscous fatto rinvenire in acqua bollente.
+b3|Tacchino ai funghi con polenta|B|i|30||polenta80 tacchino100 funghi200 aglio1|Trifola i funghi con olio e aglio per 10 minuti./Aggiungi il tacchino a fettine e cuocilo 3-4 minuti per lato./Prepara la polenta come indicato sulla confezione e servi insieme.
+b4|Farro con tacchino e radicchio|B|i|30|p|farro80 tacchino100 radicchio160 cipolla.25|Lessa il farro./Rosola la cipolla con l'olio, aggiungi il tacchino a striscioline e cuoci 6 minuti./Unisci il radicchio per 4 minuti e mescola con il farro.
+b5|Pollo al forno con patate e carote|B||45||patate200 pollo100 carote200 rosmarino|Taglia patate e carote a bastoncini, condiscile con olio e rosmarino e inforna a 200 °C per 20 minuti./Aggiungi il pollo a pezzi grandi e cuoci altri 20 minuti./Controlla che al centro sia bianco e servi.
+b6|Insalata di pollo e pomodorini con pane|B|e|20|p|pane100 pollo100 insalata80 pomodorini150 limone.25|Cuoci il pollo sulla piastra 5-6 minuti per lato, finché è ben cotto, e affettalo./Taglia i pomodorini e uniscili all'insalata./Condisci con olio e limone e servi con pane tostato.
+b7|Orzo con pollo e zucca|B|i|35|p|orzo80 pollo100 zucca220 rosmarino|Lessa l'orzo./Rosola la zucca a dadini con olio e rosmarino, poi aggiungi poca acqua e cuoci 12 minuti./Unisci il pollo a cubetti, cuoci 8 minuti e mescola con l'orzo.
+b8|Pasta con tacchino e zucchine|B|e|20|p|pasta80 tacchino100 zucchine200 aglio1|Rosola le zucchine a rondelle con olio e aglio per 7 minuti./Aggiungi il tacchino a striscioline e cuoci 6 minuti./Unisci la pasta al dente e poca acqua di cottura.
+u1|Frittata di verdure di stagione con pane|U||25|p|pane100 uova2 spinaci/peperoni200|Cuoci le verdure a pezzetti in padella con metà dell'olio finché sono tenere e asciutte./Mescolale alle uova sbattute e versa in padella con il resto dell'olio./Cuoci 5 minuti con il coperchio, gira e termina per 3 minuti. Servi con il pane.
+u2|Frittata di zucchine con pane|U|e|20|p|pane100 uova2 zucchine200 basilico|Rosola le zucchine a rondelle con l'olio per 8 minuti./Versa le uova sbattute con il basilico e copri per 5 minuti./Gira, cuoci altri 3 minuti e servi con il pane.
+u3|Uova in purgatorio con pane e verdure di stagione|U||25||pane100 uova2 passata150 spinaci/zucchine150 cipolla.25 peperoncino|Rosola cipolla e verdure con l'olio, aggiungi passata e peperoncino e cuoci 12 minuti./Rompi le uova nel sugo, copri e cuoci 6-7 minuti./Servi con il pane tostato.
+u4|Riso saltato con verdure e uova|U||30|p|riso80 uova2 carote120 spinaci80 cipolla.25 tamari|Lessa il riso e scolalo bene./Salta cipolla e carote a dadini con l'olio per 7 minuti, poi gli spinaci./Strapazza le uova nella padella, unisci il riso e condisci con la salsa tamari.
+u5|Uova sode con patate e fagiolini|U|e|30|p|patate200 uova2 fagiolini200 capperi|Lessa patate a cubetti e fagiolini per 15 minuti./Cuoci le uova 9 minuti dal bollore e sgusciale./Condisci tutto tiepido con olio e capperi.
+u6|Uova strapazzate con funghi e polenta|U|i|20||polenta80 uova2 funghi200 aglio1|Trifola i funghi con olio e aglio per 10 minuti./Prepara la polenta come indicato sulla confezione./Strapazza le uova in padella e servi sulla polenta con i funghi.
+u7|Quinoa con uova sode e finocchi|U|i|20|p|quinoa80 uova2 finocchi200 limone.5 olive20|Cuoci la quinoa 15 minuti nel doppio del suo volume d'acqua./Cuoci le uova 9 minuti dal bollore e affetta sottili i finocchi./Mescola con olive, olio e limone.
+f1|Spaghetti con ricotta e verdure di stagione|F||20|p|pasta80 ricotta150 spinaci/zucchine200 limone.25|Lessa gli spaghetti. Intanto cuoci le verdure in padella con metà dell'olio finché sono tenere./Lavora la ricotta con il resto dell'olio, scorza di limone e poca acqua di cottura./Scola, unisci verdure e ricotta e completa con pepe.
+f2|Caprese con pane integrale|F|e|10|p|pane100 mozzarella100 pomodorini200 basilico origano|Affetta la mozzarella e taglia i pomodorini./Condisci con olio, basilico e origano./Servi con il pane tostato.
+f3|Risotto alla zucca e crescenza|F|i|40||arborio80 crescenza100 zucca220 cipolla.25|Rosola cipolla e zucca a dadini con l'olio per 5 minuti./Aggiungi il riso e porta a cottura con acqua calda o brodo, poco per volta./Spegni, manteca con la crescenza e lascia riposare 2 minuti.
+f4|Insalata di orzo, feta e cetrioli|F|e|30|p|orzo80 feta100 cetrioli100 pomodorini120 origano|Lessa l'orzo e raffreddalo./Taglia cetrioli e pomodorini a pezzetti e sbriciola la feta./Mescola con olio e origano.
+f5|Quinoa con carote arrosto e feta|F||30|p|quinoa80 feta100 carote200 cumino|Taglia le carote a bastoncini, condiscile con olio e spezie e inforna a 200 °C per 25 minuti./Intanto cuoci la quinoa 15 minuti nel doppio del suo volume d'acqua./Unisci tutto e sbriciola sopra la feta.
+f6|Polenta con radicchio e taleggio|F|i|20||polenta80 taleggio50 radicchio180|Stufa il radicchio a strisce con l'olio per 6-7 minuti./Prepara la polenta come indicato sulla confezione./Versa la polenta, copri con taleggio a dadini e radicchio caldo.
+f7|Melanzane al forno con mozzarella|F|e|40||pane100 mozzarella100 melanzane200 passata80 basilico|Affetta le melanzane, spennellale con l'olio e inforna a 200 °C per 20 minuti./Copri con passata, mozzarella e basilico e inforna altri 10 minuti./Servi con il pane.
+r1|Straccetti di manzo con insalata e carote|R||15|p|pane100 manzo100 insalata80 carote100|Taglia il manzo a striscioline e scottalo in padella ben calda con metà dell'olio per 3-4 minuti./Condisci insalata e carote grattugiate con il resto dell'olio./Servi la carne sull'insalata con il pane.
+r2|Pasta al ragù magro|R||45|p|pasta80 macinato100 passata150 carote50 sedano40 cipolla.25|Rosola cipolla, carota e sedano tritati con l'olio./Aggiungi la carne, falla cambiare colore, poi unisci la passata e cuoci 30 minuti./Condisci la pasta lessata al dente.
+r3|Lonza con verza e patate|R|i|40||patate200 maiale100 verza200 cipolla.25|Rosola la cipolla con l'olio, aggiungi patate a dadini, verza a strisce e un bicchiere d'acqua./Copri e cuoci 25 minuti./Cuoci la lonza in padella 3-4 minuti per lato, finché è ben cotta, e servi insieme.
+r4|Couscous con manzo, zucchine e peperoni|R|e|25|p|couscous80 manzo100 zucchine120 peperoni100 cumino|Rosola le verdure a dadini con olio e spezie per 10 minuti./Aggiungi il manzo a striscioline per 3-4 minuti./Servi sul couscous fatto rinvenire in acqua bollente.
+r5|Manzo e broccoli con riso|R|i|30|p|riso80 manzo100 broccoli200 aglio1 tamari|Lessa il riso e, negli ultimi 4 minuti, i broccoli./Scotta il manzo a striscioline con olio e aglio per 3 minuti./Unisci i broccoli, condisci con la salsa tamari e servi con il riso.
+r6|Manzo con patate e fagiolini|R|e|30|p|patate200 manzo100 fagiolini200 aglio1 rosmarino|Lessa patate a cubetti e fagiolini per 15 minuti e scolali./Scotta il manzo a striscioline con olio, aglio e rosmarino per 3-4 minuti./Unisci patate e fagiolini nella padella e fai insaporire 2 minuti.
+n1|Pasta con pesto di noci e pomodori secchi, con insalata|L||20|p|pasta40 pastaleg50 noci20 secchi20 insalata80 carote100 limone.25|Frulla noci, pomodori secchi, metà dell'olio e 2 cucchiai di acqua di cottura./Lessa i due tipi di pasta, buttando per prima quella che cuoce di più./Condisci con il pesto e servi con insalata e carote, condite con olio e limone.
+n2|Pasta con pesto di verdure di stagione e mandorle|L||25|p|pasta40 pastaleg50 broccoli/zucchine200 mandorle20 basilico|Lessa o salta le verdure finché sono tenere./Frullane tre quarti con mandorle, olio e poca acqua di cottura./Lessa i due tipi di pasta, buttando per prima quella che cuoce di più, e condisci con pesto e verdure rimaste.
+n3|Pasta e ceci|L||30||pasta80 ceci150 cavolonero/spinaci150 passata80 cipolla.25 rosmarino|Rosola la cipolla con olio e rosmarino. Unisci ceci e passata e cuoci 5 minuti./Frulla un terzo dei ceci e aggiungi 350 ml d'acqua a testa./Quando bolle, cuoci insieme pasta e verdura a strisce, mescolando spesso.
+n4|Pasta e lenticchie|L||30||pasta80 lenticchie150 carote100 sedano50 passata80 cipolla.25|Rosola cipolla, carota e sedano a cubetti con l'olio per 6 minuti./Unisci lenticchie, passata e 350 ml d'acqua a testa e porta a bollore./Cuoci la pasta nella zuppa e lascia riposare 3 minuti.
+n5|Pasta al pesto con verdure di stagione|L||20|p|pasta40 pastaleg50 pesto25 broccoli/fagiolini200|Lessa le verdure a pezzetti nell'acqua della pasta e tienile da parte./Nella stessa acqua lessa i due tipi di pasta, buttando per prima quella che cuoce di più./Condisci tutto con il pesto, l'olio e poca acqua di cottura.
+n6|Pasta con crema di fagioli e verdure amare|L||25|p|pasta80 fagioli150 cimerapa/cicoria200 aglio1 peperoncino|Lessa la verdura 5 minuti, poi cuoci la pasta nella stessa acqua./Frulla i fagioli con metà dell'olio e poca acqua di cottura./Ripassa la verdura con aglio e peperoncino e unisci pasta e crema.
+n7|Udon con tahina, edamame e verdure di stagione|L||20|p|udon80 edamame100 carote100 broccoli/zucchine120 tahina15 soia limone.25|Salta carote e verdure a listarelle con l'olio per 7 minuti, poi unisci gli edamame per 3./Mescola tahina, salsa di soia, limone e 2 cucchiai d'acqua calda./Lessa gli udon, scolali e condisci tutto.
+n8|Udon con tofu vellutato e verdure di stagione|L||20||udon80 tofuv150 carote100 verza/zucchine120 soia zenzero aglio1|Salta le verdure a listarelle con olio, aglio e zenzero per 7 minuti./Lessa gli udon, scolali e uniscili con la salsa di soia./Aggiungi il tofu a cucchiaiate e scaldalo 2 minuti senza mescolare troppo.
+n9|Pseudo ramen con tofu alla piastra|L||30||udon80 tofu100 carote100 funghi/zucchine120 soia zenzero cipolla.25|Fai sobbollire carote, cipolla e zenzero in 400 ml d'acqua a testa per 15 minuti./Aggiungi l'altra verdura e la salsa di soia e cuoci 5 minuti. Lessa gli udon a parte./Rosola il tofu a fette con l'olio e componi la ciotola con udon, brodo e verdure.
+n10|Ceci speziati con naan e verdure di stagione|L||25||naan90 ceci150 cavolfiore/peperoni200 cipolla.25 curry cumino|Rosola cipolla e verdure a pezzetti con olio e spezie per 12 minuti, aggiungendo poca acqua./Unisci i ceci e cuoci altri 6 minuti, finché sono dorati./Scalda il naan e servi insieme.
+n11|Zuppa di legumi con pasta|L||35||pasta60 lenticchie75 fagioli75 carote120 passata120 sedano40 cipolla.25|Rosola cipolla, carote e sedano con l'olio per 6 minuti./Unisci passata, legumi e 400 ml d'acqua a testa e cuoci 12 minuti./Aggiungi la pasta e portala a cottura nella zuppa.
+n12|Pasta con merluzzo, olive e capperi|P||25||pasta80 merluzzo150 passata120 insalata80 olive20 capperi aglio1|Scalda la passata con aglio, olive e capperi per 8 minuti./Aggiungi il merluzzo a pezzi e cuoci 7-8 minuti, finché si sfalda./Unisci la pasta al dente e servi con l'insalata, con l'olio a crudo.
+n13|Salmone con crema di broccoli e cavolo nero|P|i|30||pane100 salmone150 broccoli150 cavolonero60 aglio1|Lessa i broccoli 8 minuti e frullali con metà dell'olio e poca acqua di cottura./Salta il cavolo nero a strisce con aglio e il resto dell'olio per 8 minuti./Cuoci il salmone in padella 4 minuti per lato e servilo sulla crema con il pane tostato.
+n14|Salmone e basmati con salsa di verdure di stagione al prezzemolo|P||30|p|basmati80 salmone150 zucca/zucchine200 prezzemolo limone.25|Lessa il riso./Cuoci le verdure a dadini con poca acqua finché sono tenere, poi frullale con prezzemolo, olio e limone./Cuoci il salmone in padella 4 minuti per lato e servilo con riso e salsa.
+n15|Salmone alla salsa di soia con riso e verdure di stagione|P||25|p|basmati80 salmone150 broccoli/fagiolini200 soia zenzero|Lessa il riso e, a parte, le verdure./Cuoci il salmone in padella con l'olio, 4 minuti per lato./Aggiungi salsa di soia e zenzero, lascia ridurre 1 minuto e servi tutto insieme.
+n16|Polpette di tacchino al limone con patate e verdure di stagione|B||40||patate200 tacchmac100 pangrattato15 spinaci/fagiolini200 limone.5|Taglia le patate a spicchi, condiscile con metà dell'olio e inforna a 200 °C per 35 minuti./Impasta tacchino, pangrattato, scorza di limone e un goccio d'acqua e forma le polpette./Cuocile in padella 10-12 minuti, finché sono ben cotte al centro, e sfuma con il limone. Servi con le verdure lessate.
+n17|Hamburger con verdure di stagione e pane|R||25||pane100 macinato100 cavolfiore/peperoni200|Cuoci le verdure a pezzetti in padella con l'olio e poca acqua per 15 minuti./Forma l'hamburger e cuocilo 4-5 minuti per lato, finché è ben cotto al centro./Servi con le verdure e il pane tostato.
+n18|Polpette al pomodoro con pane e verdure di stagione|R||35||pane80 pangrattato15 macinato100 passata150 spinaci/zucchine150 aglio1|Impasta carne, pangrattato e un goccio d'acqua e forma le polpette./Rosolale con metà dell'olio e l'aglio, aggiungi la passata e cuoci coperto 20 minuti./Salta le verdure con il resto dell'olio e servi con il pane.
+n19|Polpettone con patate e verdure di stagione|R||60||patate200 macinato100 pangrattato15 broccoli/fagiolini200 rosmarino|Impasta carne, pangrattato e poca acqua e forma il polpettone. Per una persona fanne uno piccolo./Inforna a 190 °C con le patate condite con olio e rosmarino per 35-45 minuti, finché la carne è ben cotta al centro./Lessa le verdure e servi insieme.
+n20|Udon saltati con verdure e uova|U||20|p|udon80 uova2 carote100 verza/zucchine120 soia cipolla.25|Salta cipolla, carote e verdure a listarelle con l'olio per 8 minuti./Sposta le verdure di lato e strapazza le uova nella stessa padella./Unisci gli udon lessati e la salsa di soia e salta per 1 minuto.
+n21|Risotto ai funghi e formaggio|F||35||arborio80 funghi200 crescenza100 cipolla.25 prezzemolo|Rosola cipolla e funghi con l'olio per 8 minuti./Aggiungi il riso e portalo a cottura con acqua calda o brodo, poco per volta./Spegni, manteca con la crescenza e completa con il prezzemolo.
+n22|Pasta pomodoro e ricotta|F||20|p|pasta80 ricotta150 passata150 insalata80 basilico|Scalda la passata con metà dell'olio per 10 minuti./Spegni e unisci la ricotta./Condisci la pasta e servi con l'insalata, condita con il resto dell'olio.
+c1|Farro tiepido con primo sale e verdure di stagione|F||30|p|farro80 primosale100 zucca/zucchine200 origano|Lessa il farro./Cuoci le verdure a dadini in padella con l'olio finché sono tenere./Mescola tutto e aggiungi il primo sale a cubetti alla fine.
+c2|Primo sale alla piastra con verdure di stagione e pane|F||20||pane100 primosale100 cavolfiore/peperoni200 origano|Cuoci le verdure a pezzetti in padella con l'olio finché sono tenere./Scalda bene una padella antiaderente e cuoci il primo sale a fette, 2 minuti per lato./Servi con le verdure e il pane tostato.
+c3|Pasta al forno con ricotta e verdure di stagione|F||45|p|pasta80 ricotta150 broccoli/melanzane200 passata80|Cuoci le verdure a pezzetti in padella con l'olio finché sono quasi tenere./Lessa la pasta e scolala a metà cottura. Mescolala con ricotta, passata, verdure e poca acqua di cottura./Inforna a 200 °C per 20 minuti.
+c4|Riso con primo sale e verdure di stagione|F||30|p|riso80 primosale100 verza/zucchine200 cipolla.25|Lessa il riso./Rosola cipolla e verdure a pezzetti con l'olio finché sono tenere./Unisci il riso e, a fuoco spento, il primo sale a cubetti.
+c5|Vellutata di verdure di stagione con ricotta e crostini|F||30||pane100 ricotta150 zucca/zucchine250 cipolla.25|Rosola la cipolla con l'olio, aggiungi le verdure a pezzi e copri a filo d'acqua./Cuoci finché sono molto tenere, poi frulla./Servi con la ricotta a cucchiaiate e il pane tostato a cubetti.
+c6|Pollo saltato con verdure di stagione e basmati|B||25|p|basmati80 pollo100 verza/peperoni200 soia zenzero|Lessa il riso./Salta le verdure a listarelle con metà dell'olio finché sono tenere e tienile da parte./Cuoci il pollo a striscioline con il resto dell'olio per 7-8 minuti, finché è ben cotto. Unisci verdure, salsa di soia e zenzero.
+k1|Yogurt con avena, mela e noci|K||5||avena40 yogurt125 mela150 noci15|Taglia la mela a dadini./Versa lo yogurt nella ciotola e completa con avena, mela e noci.
+k2|Baked oats banana e cacao con yogurt greco|K||30||avena50 banana100 latte90 cacao5 lievito greco100|Schiaccia la banana e mescolala con avena, latte, cacao e mezzo cucchiaino di lievito a testa. Versa in una pirofila piccola./Inforna a 180 °C per 20-25 minuti, finché la superficie è soda. Puoi prepararli la sera prima: in frigo durano 2-3 giorni./Servi con lo yogurt greco.
+k3|Pane tostato con ricotta e pera|K||5||pane80 ricotta60 pera150 miele10|Tosta il pane e spalma la ricotta./Copri con fettine di pera e un filo di miele.
+k4|Pane, mandorle e latte con frutta|K||5||pane80 latte125 frutta150 mandorle20 marmellata15|Tosta il pane e spalma la confettura./Accompagna con latte, mandorle e frutta.
+k5|Kefir frullato con banana e avena|K||5||avena40 kefir200 banana120 cacao5|Frulla kefir, banana, avena e cacao./Aspetta 2 minuti che si addensi e bevi.
+k6|Baked oats alla pera con bevanda di soia|K||30||avena50 banana60 pera120 bevsoia250 lievito cannella semi10|Schiaccia la banana e mescolala con avena, 90 ml di bevanda di soia, cannella e mezzo cucchiaino di lievito a testa. Unisci la pera a dadini e i semi e versa in una pirofila piccola./Inforna a 180 °C per 20-25 minuti, finché la superficie è soda. Puoi prepararli la sera prima: in frigo durano 2-3 giorni./Servi con il resto della bevanda di soia.
+k7|Yogurt di soia, gallette e banana|K||5||gallette30 yogsoia150 banana120 semi15|Sbriciola le gallette nello yogurt./Aggiungi banana a rondelle e semi di zucca.
+k8|Budino di chia con kiwi|K||5||gallette25 bevsoia200 kiwi150 chia25|La sera prima mescola chia e bevanda di soia, aspetta 5 minuti, rimescola e metti in frigo./Al mattino completa con il kiwi e servi con le gallette.
+k9|Yogurt, pane e frutta di stagione|K||5||pane80 yogurt125 frutta150 marmellata15|Tosta il pane e spalma la confettura./Servi con lo yogurt e la frutta a pezzi.
+k10|Gallette con tahina, banana e semi|K||5||gallette35 tahina20 banana150 semi15|Spalma la tahina sulle gallette./Copri con la banana a rondelle e i semi di zucca.
+n30|Baked oats ai frutti di bosco e caffellatte|K||30||avena50 banana60 bosco80 latte250 lievito agave5 caffe|Schiaccia la banana e mescolala con avena, 90 ml di latte, agave e mezzo cucchiaino di lievito a testa. Unisci i frutti di bosco e versa in una pirofila piccola./Inforna a 180 °C per 20-25 minuti, finché la superficie è soda. Puoi prepararli la sera prima: in frigo durano 2-3 giorni./Servi con il resto del latte e il caffè.
+n31|Baked oats con mela e caffellatte|K||30||avena50 banana60 mela120 latte250 lievito cannella caffe|Schiaccia la banana e mescolala con avena, 90 ml di latte, cannella e mezzo cucchiaino di lievito a testa. Unisci la mela a dadini e versa in una pirofila piccola./Inforna a 180 °C per 20-25 minuti, finché la superficie è soda. Puoi prepararli la sera prima: in frigo durano 2-3 giorni./Servi con il resto del latte e il caffè.
+n32|Pane integrale con ricotta e sciroppo d'agave|K||5||pane50 ricotta60 agave10 pera150|Tosta il pane e spalma la ricotta./Completa con lo sciroppo d'agave e servi con la pera.
+n33|Pane integrale con crema di mandorle e banana|K||5||pane50 cremamand20 banana120|Tosta il pane e spalma la crema di mandorle./Copri con la banana a rondelle.
+n34|Yogurt greco con muesli e frutti di bosco|K||5||muesli40 greco150 bosco100|Versa lo yogurt in una ciotola./Completa con muesli e frutti di bosco.
+n35|Yogurt greco con granola e frutti di bosco|K||5||granola40 greco150 bosco100|Versa lo yogurt in una ciotola./Completa con i frutti di bosco e, all'ultimo, la granola.
+n36|Yogurt con granola e banana|K||5||granola40 yogurt150 banana120|Versa lo yogurt in una ciotola./Aggiungi la banana a rondelle e la granola.
+n37|Granola con latte e mela|K||5||granola45 latte200 mela150 cannella|Taglia la mela a dadini./Versa il latte sulla granola e completa con mela e cannella.
+n38|Smoothie bowl ai frutti di bosco e granola|K||8||granola40 greco125 bosco120 banana60|Frulla yogurt, frutti di bosco ancora surgelati e banana./Versa in una ciotola e copri con la granola.
+n39|Ricotta con pera e granola|K||5||granola40 ricotta100 pera150 cannella|Lavora la ricotta con la cannella e un cucchiaio d'acqua./Completa con pera a dadini e granola.
+n40|Yogurt di soia con granola e frutta di stagione|K||5||granola40 yogsoia150 frutta150|Versa lo yogurt di soia in una ciotola./Aggiungi la frutta a pezzi e la granola.
+s1|Mela e 6 mandorle|M||2||mela150 mandorle7|Taglia la mela a spicchi e servi con le mandorle.
+s2|Yogurt greco e semi di chia|M||2||greco100 chia10|Mescola yogurt e semi di chia e aspetta 5 minuti.
+s3|Kiwi e 8 mandorle|M|i|2||kiwi150 mandorle10|Sbuccia il kiwi e servi con le mandorle.
+s4|Banana e tè verde|M||5||banana120 te|Prepara il tè e accompagnalo con la banana.
+s5|Arancia|M|i|2||arancia150|Sbuccia l'arancia.
+s6|Cioccolato fondente 85%|M||1||fondente10|Un quadratino.
+s7|Carote e hummus|M||5||carote100 hummus30|Taglia le carote a bastoncini e intingile nell'hummus.
+s8|Mandarini|M|i|2||mandarini150|Sbuccia i mandarini.
+s9|Pera e noci|M||2||pera150 noci15|Taglia la pera e servi con le noci.
+s10|Pesca|M|e|2||pesche150|Lava la pesca e tagliala a spicchi.
+s11|Frutta di stagione e 8 mandorle|M|e|2||frutta150 mandorle10|Taglia la frutta e servi con le mandorle.
+s12|Frutti di bosco|M|e|2||bosco150|Sciacquali appena prima di mangiarli.`.split('\n');
+/* a/b200 fra gli ingredienti: verdura a in autunno-inverno, b in primavera-estate */
+const mk=e=>RAW.map(l=>{
+ const[id,n,g,s,t,p,i,st]=l.split('|');
+ const ing=i.split(' ').map(x=>{const[,a,b,q]=x.match(/^([a-z]+)(?:\/([a-z]+))?([\d.]*)$/),k=e&&b||a;return{k,n:CAT[k].n,q:+q||0,u:CAT[k].u,...(b?{alt:1}:{})}});
+ if(!'KM'.includes(g))ing.push({k:'olio',n:CAT.olio.n,q:10,u:'g'});
+ return{id,n,g,s,t:+t,p:!!p,ing,st:st.split('/')}});
+const BASE=mk(0),BASE_E=mk(1);
+/* piatti ritirati su richiesta (carne bianca e carne rossa non macinata): restano solo per mostrare i giorni passati */
+const OUT=new Set('b1 b2 b3 b4 b5 b6 b7 b8 n16 c6 r1 r3 r4 r5 r6'.split(' ')),gone=id=>OUT.has(id)&&!ST.ric[id];
+
+/* ---------- Utilità ---------- */
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const stem=w=>w.length>3?w.replace(/[aeiou]$/,''):w;
+const words=s=>norm(s).split(/[^a-z]+/).filter(w=>w.length>2);
+const hit=(text,w)=>{const a=stem(w);return words(text).some(x=>x.startsWith(a)&&x.length-a.length<2)};
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(),16777619);h^=h>>>13;h=Math.imul(h,1540483477);return(h^h>>>15)>>>0};
+const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const GG=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica'],MM=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dt=k=>{const[y,m,d]=k.split('-');return new Date(y,m-1,d)},add=(k,n)=>{const d=dt(k);d.setDate(d.getDate()+n);return key(d)};
+const today=()=>key(new Date()),dow=k=>(dt(k).getDay()+6)%7,mon=k=>add(k,-dow(k)),wn=k=>{const d=dt(k);return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5-4)/7)};
+const nice=k=>{const d=dt(k);return d.getDate()+' '+MM[d.getMonth()]};
+const SL=['k','p','c'],SA=['k','a','p','b','c'],SN={k:'Colazione',a:'Spuntino di metà mattina',p:'Pranzo',b:'Spuntino del pomeriggio',c:'Cena'};
+const main=s=>'pc'.includes(s[1]),kind=s=>s[1]==='k'?'K':main(s)?'':'M';
+const FL={G:'Glutine',L:'Latte e derivati',N:'Frutta a guscio',E:'Uova',S:'Pesce',M:'Crostacei e molluschi',O:'Soia'};
+const EX={O:'soia tofu tempeh edamame miso',G:'farina spaghetti penne fusilli tagliatelle lasagne gnocchi piadina pizza bulgur cracker crackers seitan',L:'panna burro parmigiano grana pecorino formaggio gorgonzola provola scamorza mascarpone stracchino fontina pesto',N:'nocciole pistacchi anacardi pinoli pesto',E:'uovo maionese',S:'tonno acciughe trota branzino pesce',M:'cozze vongole calamari polpo',C:'prosciutto speck salsiccia pancetta vitello bresaola salame agnello coniglio'};
+const EV='pomodori pomodoro bietole cavolfiore asparagi carciofi rucola lattuga porri cavolo minestrone verdure verdura indivia cicoria',EC='spaghetti penne fusilli tagliatelle lasagne gnocchi piadina bulgur mais miglio';
+function scan(ing){const o={a:'',v:0,c:0};for(const x of ing){let c=x.k&&CAT[x.k];if(!c){const k=Object.keys(CAT).find(k=>hit(x.n,words(CAT[k].n)[0]));if(k){c=CAT[k];x.w=c.w;x.j=k}
+ for(const f in EX)if(EX[f].split(' ').some(w=>hit(x.n,w)))o.a+=f;if(EV.split(' ').some(w=>hit(x.n,w))){o.v=1;x.w??='o'}if(EC.split(' ').some(w=>hit(x.n,w))){o.c=1;x.w??='c'}}
+ if(c){o.a+=c.a;if(c.t==='v')o.v=1;if(c.t==='c')o.c=1}}return o}
+
+/* ---------- Stato e salvataggio ---------- */
+const PREF0={per:1,dieta:'o',senza:[],evita:'',min:30,off:[],no:[],sp:true,lg:0,prep:false,prepn:1};
+const ST={pref:{},ric:{},set:{},spe:{}},COL={ric:'ricette',set:'settimane',spe:'spesa'};
+let db=null,mode='wait',view='settimana',wk=mon(today()),q='',fg='',onlyLeft=false,pend={},undo=null,draft=null;
+try{const c=JSON.parse(localStorage.planner||'null');if(c)Object.assign(ST,c)}catch{}
+const cache=()=>{try{localStorage.planner=JSON.stringify(ST)}catch{}};
+const pref=()=>({...PREF0,...ST.pref});
+const can=()=>{if(mode==='wait')toast('Un attimo, sto ancora caricando i tuoi dati.');return mode!=='wait'};
+function put(col,id,val){if(col==='set'&&val)val=fill(val,id);const path=col==='pref'?'impostazioni/app':COL[col]+'/'+id;
+ if(col==='pref')ST.pref=val;else if(val)ST[col][id]=val;else delete ST[col][id];cache();
+ if(mode!=='db')return;const p=pend[path]??={};p.v=val;p.dirty=true;if(!p.run)flush(path,p)}
+async function flush(path,p){p.run=true;try{while(p.dirty){p.dirty=false;const d=db.doc(path);p.v?await d.set(JSON.parse(JSON.stringify(p.v))):await d.delete()}}catch(e){toast('Modifica non salvata. Controlla la connessione e riprova.')}delete pend[path]}
+async function connect(){const t=setTimeout(()=>{if(mode==='wait'){mode='local';render()}},10000);
+ try{db=await window.claude?.use?.('db')}catch{}
+ if(!db){clearTimeout(t);mode='local';keep();render();return}
+ const seen={},ok=(k,s)=>{if(!s.metadata?.fromCache)seen[k]=1;if(Object.keys(seen).length===4&&mode!=='db'){clearTimeout(t);mode='db';keep()}cache();render()};
+ const bad=()=>{if(mode==='wait'){clearTimeout(t);mode='local';render()}};
+ db.doc('impostazioni/app').onSnapshot(s=>{if(!pend['impostazioni/app'])ST.pref=s.exists?s.data():{};ok('pref',s)},bad);
+ for(const c in COL)db.collection(COL[c]).onSnapshot(s=>{const n={};for(const d of s.docs)n[d.id]=d.data();for(const id of new Set([...Object.keys(n),...Object.keys(ST[c])]))if(pend[COL[c]+'/'+id]){if(ST[c][id])n[id]=ST[c][id];else delete n[id]}ST[c]=n;ok(c,s)},bad)}
+/* la settimana in corso resta ferma anche se poi cambia il ricettario */
+function keep(){const k=mon(today());if(!ST.set[k])put('set',k,week(k));for(const x in ST.set)if(x>=k&&old(ST.set[x],x).length)put('set',x,week(x))}
+
+/* ---------- Cassetta ----------
+classi: F a foglia da cuocere, T da cuocere a pezzi, S buona cruda in insalata, A amara; poi minuti di cottura in padella */
+const BX=Object.fromEntries(`asparagi T 8-10|barbabietole S|bietole F 6-8|broccoli T 8-10|carciofi T 15|carote T 10|cavoletti T 12-15|cappuccio TS 12|cavolfiore T 12-15|cavolonero FA 10|verza T 12|cetrioli S|cicoria FA 10|cimerapa FA 8-10|cipolla -|fagiolini T 12-15|finocchi TS 12|funghi T 10|insalata S|melanzane T 12-15|patate -|peperoni T 12-15|pomodorini TS 6|porri T 10|radicchio TSA 6|rape T 15|ravanelli S|rucola S|sedano -|spinaci F 3-4|topinambur T 15|zucca T 15|zucchine T 8`.split('|').map(x=>{const[k,c,t]=x.split(' ');return[k,{c,t}]}));
+const CH=['ricotta','primosale'];
+/* una verdura scritta a mano ha chiave "x:nome" */
+const learn=b=>{for(const k of b||[])if(!CAT[k]&&k.startsWith('x:')){CAT[k]={n:k.slice(2),w:'o',a:'',t:'v',c:'#7fae4a',u:'g'};BX[k]={c:'FT'}}return b||[]};
+const want=(r,i)=>i.alt?({n3:'F',n6:'A'}[r.id]||'FT'):i.k==='insalata'?'S':'';
+const good=(r,i,k)=>{const w=want(r,i);return!!w&&[...w].some(c=>BX[k]?.c.includes(c))&&!r.ing.some(o=>o!==i&&o.k===k)};
+/* quota di verdure del piatto che la cassetta copre, da 0 a 1 */
+function cover(r,box){let t=0,o=0;for(const i of r.ing)if(CAT[i.k]?.t==='v'&&i.q>=50&&i.k!=='passata'){t+=i.q;if(box.includes(i.k)||box.some(k=>good(r,i,k)))o+=i.q}return t?o/t:.4}
+function rank(r,box){if(!box.length)return 0;let x=Math.round(cover(r,box)*4)/4+(box.includes('patate')&&r.ing.some(i=>i.k==='patate')?.25:0);const c=box.filter(k=>CH.includes(k));if(r.g==='F'&&c.length)x+=r.ing.some(i=>c.includes(i.k))?3:0;return x}
+/* svuota frigo: w.casa=[{k,n,q,u,p}], q quantità se scritta, p da finire presto */
+const ALIAS={pomodori:'pomodorini',pomodoro:'pomodorini',arancia:'arancia',macinato:'macinato',carne:'macinato',hamburger:'macinato',lattuga:'insalata',misticanza:'insalata',tofu:'tofu',riso:'riso',mirtilli:'bosco',lamponi:'bosco',fragole:'frutta',spaghetti:'pasta',penne:'pasta',fusilli:'pasta',gamberetti:'gamberi',champignon:'funghi',stracchino:'crescenza',yogurt:'yogurt',mandarino:'mandarini',cavolo:'cappuccio',erbette:'bietole'};
+function which(t){const a=words(t).filter(w=>!['fresco','fresca','freschi','surgelati','surgelato','naturale','barattolo','scatola','secchi','integrale'].includes(w)||w==='secchi'&&/pomodor/i.test(t));if(!a.length)return null;if(a.length===1&&ALIAS[a[0]])return ALIAS[a[0]];
+ let b=null,bs=-9;for(const k in CAT){if(k.startsWith('x:'))continue;const n=CAT[k].n.replace(/\(.*/,''),W=words(n),m=a.filter(w=>hit(n,w)).length;if(m<a.length)continue;const sc=m*3-W.length+(hit(W[0]||'',a[0])?1:0);if(sc>bs){bs=sc;b=k}}return b}
+const has=(r,k)=>r.ing.some(i=>(i.k||i.j)===k);
+const cveg=w=>(w.casa||[]).filter(c=>c.k&&BX[c.k]&&BX[c.k].c!=='-').map(c=>c.k);
+/* assegna le verdure della cassetta ai piatti che le possono cambiare, usando prima quelle meno usate; nessuna oltre 4 volte a settimana */
+function fill(w,k){const box=learn(w.box),use={},veg={},t=today(),val=(s,i)=>veg[s]?.sub[i.k]||i.k,cv=cveg(w),mix=[...new Set([...cv,...box])],cap=Object.fromEntries(mix.map(b=>[b,box.includes(b)?4:Math.max(1,Math.ceil((w.casa.find(c=>c.k===b).q||0)/200/pref().per))]));if(!mix.length)return{...w,veg:{}};
+ const by=new Map(all(k).map(r=>[r.id,r])),L=[];for(let d=0;d<7;d++)for(const c of'pc')if(by.get(w.m[d+c]))L.push(d+c);
+ for(const s of L){const o=w.veg?.[s];if(o&&o.id===w.m[s])veg[s]=o}
+ for(const s of L)for(const i of by.get(w.m[s]).ing)if(veg[s]||!want(by.get(w.m[s]),i))use[val(s,i)]=(use[val(s,i)]||0)+1;
+ for(const s of L){if(veg[s]||add(k,+s[0])<t)continue;const r=by.get(w.m[s]),sub={};
+  for(const i of r.ing)if(want(r,i)){const near=[s[0]+(s[1]==='p'?'c':'p'),(s[0]-1)+'c',(s[0]-1)+'p'].flatMap(x=>by.get(w.m[x])&&veg[x]?Object.values(veg[x].sub):[]);
+   const c=mix.filter(b=>good(r,i,b)&&(use[b]||0)<cap[b]&&!Object.values(sub).includes(b)).map(b=>[(cv.includes(b)?-8:0)+(use[b]||0)*3+(near.includes(b)?2:0)+(/F|S/.test(BX[b].c)?s[0]*.2:0),b]).sort((a,b)=>a[0]-b[0])[0];
+   if(c){sub[i.k]=c[1];use[c[1]]=(use[c[1]]||0)+1}}
+  veg[s]={id:r.id,sub}}
+ return{...w,veg}}
+function at(w,s){const r=rec(w.m[s]),v=w.veg?.[s];if(!r||!v||v.id!==r.id||!Object.keys(v.sub).length)return r;
+ const a=r.ing.filter(i=>i.alt&&v.sub[i.k]).map(i=>CAT[v.sub[i.k]]?.n.toLowerCase());
+ return{...r,n:a.length?r.n.replace(/verdure (di stagione|amare)/,a.join(' e ')):r.n,ing:r.ing.map(i=>v.sub[i.k]&&want(r,i)&&CAT[v.sub[i.k]]?{...i,k:v.sub[i.k],n:CAT[v.sub[i.k]].n}:i),
+ tip:r.ing.filter(i=>i.alt&&BX[v.sub[i.k]]?.t).map(i=>CAT[v.sub[i.k]].n+': circa '+BX[v.sub[i.k]].t+' minuti di cottura, a pezzi piccoli.').join(' ')}}
+/* verdure e formaggi della cassetta rimasti senza un piatto */
+function spare(w){const u=new Set();for(const s in w.m)for(const i of at(w,s)?.ing||[])u.add(i.k);return[learn(w.box).filter(k=>!u.has(k)),(w.casa||[]).filter(c=>!c.k||!u.has(c.k))]}
+
+/* ---------- Ricette e generatore ---------- */
+function all(k=wk){const m=new Map((season(k)==='e'?BASE_E:BASE).map(r=>[r.id,r]));for(const id in ST.ric)m.set(id,{...ST.ric[id],ing:ST.ric[id].ing.map(i=>({...i})),id,my:true});return[...m.values()]}
+function fits(r,P=pref()){const s=scan(r.ing),a=s.a+(r.al||'');
+ if(P.dieta!=='o'){if(/[C]/.test(a)||'BR'.includes(r.g))return false;if(P.dieta!=='p'&&(/[SM]/.test(a)||r.g==='P'))return false;if(P.dieta==='n'&&(/[ELA]/.test(a)||'UF'.includes(r.g)))return false}
+ if(P.senza.some(f=>a.includes(f)))return false;
+ const no=words(P.evita);return!no.some(w=>hit(r.n,w)||r.ing.some(i=>hit(i.n,w)))}
+const whole=r=>{if('KM'.includes(r.g))return true;const s=scan(r.ing);return!!((s.v||r.v)&&(s.c||r.c))};
+const season=k=>{const m=dt(add(k,3)).getMonth();return m>2&&m<9?'e':'i'};
+const pool=(k,g,box=[])=>{const P=pref(),s=season(k);return all(k).filter(r=>!gone(r.id)&&(!g||r.g===g)&&(!r.s||r.s===s||(box.length&&cover(r,box)===1))&&!P.no.includes(r.id)&&whole(r)&&fits(r,P))};
+const TG={o:{L:5,P:4,U:2,F:2,R:1},p:{L:5,P:4,U:2,F:3},v:{L:8,U:3,F:3},n:{L:14}};
+const RANGE={L:[3,0],P:[3,4],U:[1,2],F:[2,3],R:[0,1]};
+function gen(k,fix={},v=0,box=[],casa=[]){learn(box);
+ const rem=new Map(casa.filter(c=>c.k).map(c=>[c.k,{l:c.q||1,q:c.q,p:c.p}]));
+ /* quanto un piatto aiuta a finire ciò che c'è in casa */
+ const sub=(r,k)=>BX[k]&&r.ing.some(i=>good(r,i,k)),gain=r=>{let g=0,f=0;for(const[c,o]of rem)if(o.l>0){if(has(r,c))g+=o.p?4:2;else if(!f&&sub(r,c)){g+=o.p?3:1.5;f=1}}return g};
+ const eat=r=>{let f=0;for(const[c,o]of rem)if(o.l>0){const i=r.ing.find(i=>(i.k||i.j)===c);if(i)o.l=o.q?o.l-(i.q||o.q)*P.per:0;else if(!f&&sub(r,c)){o.l=o.q?o.l-200*P.per:0;f=1}if(o.q&&o.l<o.q*.15)o.l=0}};const P=pref(),R=rng(hash(k+v)),m={...fix},by=new Map(all(k).map(r=>[r.id,r])),n=wn(k),free=[],order=g=>pool(k,g,box).sort((a,b)=>hash(a.id+v)-hash(b.id+v));
+ for(let d=0;d<7;d++)for(const s of SA)if(!(d+s in m)){if(P.off.includes(d+s)||(!P.sp&&'ab'.includes(s)))m[d+s]='-';else if('pc'.includes(s))free.push(d+s)}
+ for(const s in fix){const r=by.get(fix[s]);if(r&&add(k,+s[0])>=today())eat(r)}
+ const fx=Object.entries(fix).filter(([s,i])=>main(s)&&by.has(i)).map(([,i])=>by.get(i)),tot=free.length+fx.length,used=new Set(fx.map(r=>r.id));
+ const pools={},tg={...TG[P.dieta]};if(tg.F&&CH.every(c=>box.includes(c))&&tg.F<3){tg.F++;tg.L--}for(const g in tg){pools[g]=order(g);if(!pools[g].length){const x=tg[g];tg[g]=0;tg.L=(tg.L||0)+x}}
+ if(!order('L').length&&tg.L){const x=tg.L;tg.L=0;const gs=Object.keys(tg).filter(g=>pools[g].length);gs.forEach((g,i)=>tg[g]+=Math.floor(x/gs.length)+(i<x%gs.length?1:0))}
+ const need={},rest=[];let sum=0;for(const g in tg){const x=tg[g]*tot/14;need[g]=Math.floor(x);sum+=need[g];rest.push([x-need[g],g])}
+ rest.sort((a,b)=>b[0]-a[0]);for(let i=0;sum<tot&&i<rest.length;i++)if(tg[rest[i][1]]){need[rest[i][1]]++;sum++}
+ for(const r of fx)need[r.g]=(need[r.g]||0)-1;
+ let extra=0;for(const g in need)if(need[g]<0){extra-=need[g];need[g]=0}
+ while(extra>0){const g=Object.keys(need).filter(g=>need[g]).sort((a,b)=>need[b]-need[a])[0];if(!g)break;need[g]--;extra--}
+ let slow=free.filter(s=>+s[0]>4).length;const pick=[];
+ for(const g in need){const L=pools[g]||[],c=need[g];if(!c||!L.length)continue;const st=n*(tg[g]||c)%L.length,rot=[...L.slice(st),...L.slice(0,st)].sort((a,b)=>rank(b,box)-rank(a,box));let got=0;
+  if(g==='F'&&CH.every(c=>box.includes(c))){const[x,y]=CH.map(c=>rot.filter(r=>r.ing.some(i=>i.k===c))),z=[];for(let i=0;i<Math.max(x.length,y.length);i++)z.push(...[x[i],y[i]].filter(Boolean));rot.splice(0,rot.length,...new Set([...z,...rot]))}
+  for(let pass=0;pass<4&&got<c;pass++){const seen=new Set();while(got<c){let b=null,bg=-1;for(const r of rot){if(seen.has(r.id)||(pass<2&&used.has(r.id))||(!(pass%2)&&r.t>P.min&&slow<1))continue;const x=rem.size?gain(r):0;if(x>bg){b=r;bg=x;if(!rem.size)break}}
+   if(!b)break;if(!(pass%2)&&b.t>P.min)slow--;pick.push(b);seen.add(b.id);used.add(b.id);eat(b);got++}}
+  for(let i=0;got<c;got++,i++)pick.push(rot[i%rot.length])}
+ while(pick.length<free.length)pick.push(null);
+ const a=free.map((s,i)=>pick[i]);for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}
+ const cer=r=>r?.ing.find(i=>CAT[i.k]?.t==='c')?.k,at=(d,s)=>{const i=free.indexOf(d+s);return i<0?by.get(m[d+s]):a[i]};
+ const d0=Math.max(0,Math.round((dt(today())-dt(k))/864e5));
+ const cost=()=>{let c=0,y=[];for(let d=0;d<7;d++){const p=at(d,'p'),e=at(d,'c'),t=[p,e].filter(Boolean);if(p&&e){if(p.g===e.g)c+=10;if(p.id===e.id)c+=40;if(cer(p)===cer(e))c+=3}
+  for(const r of t){if(rem.size&&d>d0+1&&casa.some(c=>c.p&&c.k&&has(r,c.k)))c+=(d-d0)*4;if(d<5&&r.t>P.min)c+=30;if(y.some(o=>o.g===r.g))c+=3;if(y.some(o=>o.id===r.id))c+=20}if(p&&!p.p&&d<5)c+=2;y=t}return c};
+ if(a.length>1){let c=cost();for(let i=0;i<900&&c;i++){const x=R()*a.length|0,y=R()*a.length|0;[a[x],a[y]]=[a[y],a[x]];const z=cost();if(z<=c)c=z;else[a[x],a[y]]=[a[y],a[x]]}}
+ free.forEach((s,i)=>m[s]=a[i]?.id||'?');
+ /* colazioni e spuntini: rotazione, con davanti ciò che c'è in casa */
+ const turn=(L,o,S)=>{S=S.filter(s=>!(s in m));if(!L.length){for(const s of S)m[s]='?';return}const q=S.map(s=>L[(o+(L===ks?+s[0]:+s[0]*2+(s[1]==='b')))%L.length]);
+  for(let i=0;i<S.length&&rem.size;i++){const b=L.map(r=>[gain(r),r]).filter(x=>x[0]>=2).sort((a,b)=>b[0]-a[0])[0];if(!b)break;const j=q.indexOf(b[1]);if(j>i)[q[i],q[j]]=[q[j],q[i]];else q[i]=b[1];eat(b[1])}
+  S.forEach((s,i)=>m[s]=q[i].id)};
+ const ks=order('K'),ms=order('M');turn(ks,n*7,[0,1,2,3,4,5,6].map(d=>d+'k'));turn(ms,n*14,[0,1,2,3,4,5,6].flatMap(d=>[d+'a',d+'b']));return m}
+const old=(w,k)=>Object.keys(w.m).filter(s=>gone(w.m[s])&&add(k,+s[0])>=today());
+const week=k=>{const w=ST.set[k],o=w?old(w,k):[];if(o.length){const m={...w.m};for(const s of o)delete m[s];return fill({...w,m:gen(k,m,w.v,w.box,w.casa),pin:w.pin.filter(s=>!o.includes(s))},k)}return!w?{m:gen(k),pin:[],v:0}:'6b'in w.m?w:{...w,m:gen(k,w.m,w.v,w.box,w.casa)}};
+/* porzione leggera: meno cereali e condimenti, stessa verdura e stesse proteine; gli spuntini non cambiano */
+const RID=new Set('olio noci mandorle cremamand pesto tahina avocado agave miele marmellata semi'.split(' '));
+const light=(r,i)=>{const k=i.k||i.j,x=i.q*.7;return r.g==='M'||i.u!=='g'||!(CAT[k]?.t==='c'||RID.has(k)||i.w==='c')?i.q:x<20?Math.round(x):Math.round(x/5)*5};
+const nl=n=>Math.min(pref().lg,n),qty=(r,i,n)=>i.q*(n-nl(n))+light(r,i)*nl(n);
+const ppl=(w,s)=>w.osp?.[s]||pref().per;
+const rec=id=>all().find(r=>r.id===id);
+function setWeek(k,w,msg){const old=structuredClone(week(k));put('set',k,w);render();if(msg)toast(msg,()=>{put('set',k,old);render()})}
+function redo(k,bump){const w=week(k),P=pref(),fix={},t=today(),ok=new Set(all().filter(r=>fits(r,P)).map(r=>r.id));
+ for(const s in w.m){const past=add(k,+s[0])<t;if(past||(w.pin.includes(s)&&ok.has(w.m[s])))fix[s]=w.m[s]}
+ const v=w.v+(bump?1:0);return{...w,m:gen(k,fix,v,w.box,w.casa),pin:w.pin.filter(s=>s in fix),v,osp:w.osp||{}}}
+function savePref(p){if(!can())return;put('pref','',{...pref(),...p});const c=mon(today());if(!['per','lg','prep','prepn'].some(x=>x in p))for(const k of new Set([c,...Object.keys(ST.set)]))if(k>=c)put('set',k,redo(k));render()}
+
+/* ---------- Disegno del piatto ---------- */
+const LEAF=[[23,26,20],[36,18,70],[18,42,95],[33,37,10],[22,60,130],[37,56,60],[31,73,20],[41,82,110],[42,69,0]];
+function plate(r){if(!r)return`<svg class="pl" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 6" opacity=".45"/></svg>`;
+ const cs=t=>r.ing.map(i=>CAT[i.k]||CAT[Object.keys(CAT).find(k=>i.w&&hit(i.n,words(CAT[k].n)[0]))]).filter(c=>c?.t===t).map(c=>c.c);
+ const v=cs('v'),c=cs('c')[0]||'#e6cf9c',p=cs('p')[0]||{L:'#a5503f',P:'#f58b6a',B:'#eac08e',U:'#ffce3a',F:'#fffaf0',R:'#8a3b30',K:'#fffaf0',M:'#fffaf0'}[r.g];
+ let o=`<circle cx="50" cy="52" r="47" fill="#2b061533"/><circle cx="50" cy="50" r="47" fill="#fff"/><circle cx="50" cy="50" r="46" fill="none" stroke="#a9b8c9" stroke-width="1.5"/>`;
+ if('KM'.includes(r.g)){const f=cs('f')[0]||cs('v')[0]||(r.g==='M'?'#6b3a22':'#dd3b34');o+=`<circle cx="50" cy="50" r="38" fill="${p}" stroke="#e7d8c8" stroke-width="1.5"/>`+[[36,38],[54,32],[66,46],[40,57],[58,60]].map(([x,y])=>`<circle cx="${x}" cy="${y+1.5}" r="9" fill="#0002"/><circle cx="${x}" cy="${y}" r="9" fill="${f}"/><circle cx="${x-2}" cy="${y-2}" r="4" fill="#fff" opacity=".45"/>`).join('')+[[28,48],[47,46],[50,72],[70,60],[45,24],[34,70],[68,32]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4" ry="2.6" fill="${c}" stroke="#0002"/>`).join('')}
+ else{const v1=v[0]||'#6fa544',v2=v[1]||v1;o+=`<path d="M48 12A38 38 0 0 0 48 88Z" fill="${v1}"/>`+LEAF.map(([x,y,a],i)=>`<ellipse cx="${x}" cy="${y}" rx="7.5" ry="4.6" transform="rotate(${a} ${x} ${y})" fill="${i%2?v2:v1}" stroke="#0003"/><path d="M${x-4} ${y}h8" transform="rotate(${a} ${x} ${y})" stroke="#fff6"/>`).join('')
+ +`<path d="M52 12A38 38 0 0 1 88 48H52Z" fill="${c}"/>`+[[57,20],[63,27],[57,33],[69,22],[70,34],[77,31],[63,41],[56,43],[77,42],[83,42]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="3" ry="1.8" transform="rotate(${i*50} ${x} ${y})" fill="#fff" opacity=".5"/>`).join('')
+ +`<path d="M52 52H88A38 38 0 0 1 52 88Z" fill="${p}" stroke="#0002"/>`+(r.g==='U'?`<circle cx="64" cy="64" r="8" fill="#fff"/><circle cx="64" cy="64" r="4.5" fill="#f79b14"/>`:r.g==='L'?[[58,59],[67,58],[77,58],[59,68],[69,67],[58,78],[67,75]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4" ry="3" fill="#fff" opacity=".28" stroke="#0004"/>`).join(''):`<path d="M57 60Q66 56 78 58M57 68Q65 64 74 67M57 76Q62 73 67 75" fill="none" stroke="#0000003a" stroke-width="2" stroke-linecap="round"/>`)}
+ return`<svg class="pl" viewBox="0 0 100 100" aria-hidden="true">${o}</svg>`}
+const nq=(i,n)=>{if(!i.q)return'q.b.';const x=i.q*n;if(i.u==='pz'){const f=x-Math.floor(x),w=Math.floor(x);return(w||'')+(f?{25:'¼',50:'½',75:'¾'}[Math.round(f*100)]||(','+Math.round(f*10)):'')}return x>=1000?String(+(x/1000).toFixed(2)).replace('.',',')+(i.u==='g'?' kg':' l'):Math.round(x)+' '+i.u};
+
+/* ---------- Viste ---------- */
+const cell=(w,s,d)=>{const id=w.m[s],r=at(w,s);return`<button class="m" data-act="meal" data-s="${s}">${plate(r)}<span><small>${SN[s[1]]}${w.pin.includes(s)?', bloccato':''}</small><b>${r?esc(r.n):id==='-'?'Fuori casa':'Scegli una ricetta'}</b>${r?`<small>${w.osp?.[s]?'Per '+w.osp[s]+', ':''}${!main(s)?'':G[r.g]+', '}${r.t} min</small>`:''}</span></button>`};
+const snack=(w,d)=>{const a=['a','b'].map(s=>d+s).filter(s=>w.m[s]!=='-');return a.length?`<p class="sn"><span>Spuntini</span>${a.map(s=>`<button data-act="meal" data-s="${s}" aria-label="${SN[s[1]]}: ${esc(rec(w.m[s])?.n||'da scegliere')}">${esc(rec(w.m[s])?.n||'Scegli')}</button>`).join('')}</p>`:''};
+/* la settimana tipo scritta dall'utente, da lunedì a venerdì */
+const TIPO=`0k n30,0a s1,0p n10,0b s4,0c n1,1k n32,1a s2,1p n8,1b s5,1c n21,2k n31,2a s3,2p n17,2b s6,2c n2,3k n33,3a s1,3p n14,3b s7,3c f1,4k n30,4a s2,4p n11,4b s8,4c u3`.split(',').map(x=>x.split(' '));
+const names=a=>a.map(k=>CAT[k].n.toLowerCase()).join(', ');
+const cname=c=>(c.q?nq(c,1)+' ':'')+c.n.toLowerCase();
+const boxCard=w=>{if(add(wk,6)<today())return'';const b=learn(w.box),h=w.casa||[],[x,y]=spare(w);
+ return`<div class="duo"><section class="box"><div><h2>${b.length?'Menu fatto con la cassetta':'Cosa arriva nella cassetta?'}</h2><p>${b.length?esc(names(b)[0].toUpperCase()+names(b).slice(1))+'.':'Segna verdure e formaggi del contadino: costruisco la settimana su quelli.'}</p>${x.length?`<p><b>Senza un piatto:</b> ${esc(names(x))}. Usali come contorno o in una vellutata.</p>`:''}</div><button class="pri" data-act="box">${b.length?'Modifica':'Scegli cosa arriva'}</button></section>
+ <section class="box"><div><h2>Svuota frigo</h2><p>${h.length?'In casa: '+esc(h.map(c=>cname(c)+(c.p?' (da finire presto)':'')).join(', '))+'.':'Scrivi cosa hai già in casa: lo uso per primo e lo tolgo dalla spesa.'}</p>${y.length?`<p><b>Senza un piatto:</b> ${esc(y.map(c=>c.n.toLowerCase()).join(', '))}.</p>`:''}</div><button class="${h.length?'':'pri'}" data-act="frigo">${h.length?'Modifica':'Scrivi cosa ho'}</button></section></div>`};
+let fr=[];
+function frigo(){const w=week(wk);show(`<h2>Svuota frigo</h2><p style="color:var(--soft);margin:6px 0 16px">Vale per la settimana ${nice(wk)} – ${nice(add(wk,6))}. Se scrivi la quantità, nella spesa resta solo quello che manca.</p>
+ <form id="ff"><label>Cosa hai in casa?<span class="hint">Uno alla volta. Es. 250 g ricotta, oppure solo ceci</span><input id="ft1" maxlength="80" autocomplete="off"></label><label class="ck"><input type="checkbox" id="fp1">Da finire presto</label><div class="row"><button>Aggiungi</button></div></form><p id="fw" role="status" style="margin:10px 0"></p>
+ <div id="fl"></div><div class="row" style="margin-top:18px"><button class="pri" data-act="frigook">Fai il menu con quello che ho</button></div>`);frows()}
+function frows(){$('fl').innerHTML=fr.map((c,i)=>`<div class="row" style="flex-wrap:nowrap;border-bottom:1px solid var(--line);padding:4px 0"><span style="flex:1">${esc(cname(c))}${c.k?'':'<small class="hint">Non è nelle ricette dell\'app: ti ricordo solo di usarlo</small>'}</span><label class="ck" style="font-size:15px"><input type="checkbox" data-fp="${i}" ${c.p?'checked':''}>Presto</label><button data-act="frdel" data-i="${i}" aria-label="Togli ${esc(c.n)}">Togli</button></div>`).join('');snap()}
+function fradd(){const t=$('ft1').value.trim();if(!t)return false;for(const l of t.split(',')){const[c]=parse(l,1);if(!c)continue;const k=which(c.n);fr=fr.filter(x=>k?x.k!==k:norm(x.n)!==norm(c.n));fr.push({...(k?{k}:{}),n:k?CAT[k].n.replace(/ \(.*/,''):c.n,q:c.q||0,u:c.u,p:$('fp1').checked})}
+ $('fw').textContent='';$('ft1').value='';$('fp1').checked=false;frows();$('ft1').focus();return true}
+
+/* ---------- Promemoria e meal prep ---------- */
+const OATS=['k2','k6','n30','n31'];
+/* cosa si può preparare prima: testo, minuti di lavoro; W = il piatto non richiede altre verdure da tagliare */
+const PREP={l1:['Cuoci la base di pasta e fagioli, senza la pasta',15],l2:['Cuoci tutta la zuppa di lenticchie e farro',15],l6:['Cuoci il curry di ceci',10],l11:['Forma i burger di lenticchie',10],l12:['Prepara il ragù di lenticchie',10],l13:["Frulla l'hummus",8],l15:['Prepara la crema di fagioli',10],l16:['Cuoci la zucca e unisci le lenticchie',12],n1:['Frulla il pesto di noci e pomodori secchi',8],n2:['Cuoci le verdure e frulla il pesto',12],n3:['Cuoci la base di pasta e ceci, senza la pasta',10],n4:['Cuoci la base di pasta e lenticchie, senza la pasta',12],n6:['Frulla la crema di fagioli e lessa la verdura',10],n9:['Prepara il brodo con le verdure',10],n10:['Cuoci i ceci speziati con le verdure',12],n11:['Cuoci la zuppa di legumi, senza la pasta',12],n13:['Frulla la crema di broccoli e lava il cavolo nero',10],n14:['Prepara la salsa di verdure al prezzemolo',10],n18:['Cuoci le polpette nel sugo di pomodoro',20],n19:['Inforna il polpettone con le patate',15],r2:['Cuoci il ragù',15],u1:['Cuoci la frittata',10],u2:['Cuoci la frittata',10],u5:['Lessa uova, patate e fagiolini',8],u7:['Lessa le uova',3],c3:['Cuoci la pasta al forno',20],c5:['Cuoci e frulla la vellutata',12],f5:['Arrostisci le carote',8],f7:['Inforna le melanzane',12]};
+const GRAIN=['quinoa','farro','orzo'],RICE=['riso','basmati'];
+/* sessioni di meal prep: giorno e giorni coperti */
+function sess(k,w){const t=today(),two=pref().prepn===2,A={d:add(k,-1),a:0,b:2},B={d:add(k,2),a:3,b:5},o=[];
+ if(A.d>=t)o.push(A);else{const j=Math.round((dt(t)-dt(k))/864e5);if(two){if(j<2)o.push({d:t,a:j+1,b:2})}else if(j<6)o.push({d:t,a:j+1,b:Math.min(6,j+3)})}
+ if(two){if(B.d>=t)o.push(B);else{const j=Math.round((dt(t)-dt(k))/864e5);if(j<6)o.push({d:t,a:j+1,b:Math.min(6,j+3)})}}return o}
+function tasks(w,S){const o={g:[],p:[],k:[],v:[]},cer={},cut={},t0=S.d;
+ for(let d=S.a;d<=S.b;d++)for(const s of['k','p','c']){const id=d+s,r=at(w,id);if(!r)continue;scan(r.ing);const n=ppl(w,id),when=GG[d].toLowerCase()+', '+SN[s].toLowerCase();
+  if(s==='k'){if((OATS.includes(r.id)||r.id==='k8')&&d-S.a<2)o.k.push({id:'t'+id+r.id,t:OATS.includes(r.id)?'Inforna i baked oats':'Prepara il budino di chia',s:r.n+' ('+when+')',m:8});continue}
+  const P=!r.my&&PREP[r.id];if(P)o.p.push({id:'t'+id+r.id,t:P[0],s:r.n+' ('+when+')',m:P[1]});
+  for(const i of r.ing){if(!i.q)continue;const k=i.k||i.j,c=CAT[k];if(r.id!=='l2'&&(GRAIN.includes(k)||(RICE.includes(k)&&d===S.a))){const x=cer[k]??={q:0,w:[]};x.q+=qty(r,i,n);x.w.push(when)}else if(!P&&c?.t==='v'&&k!=='passata'){const x=cut[k]??={q:0,u:i.u};x.q+=qty(r,i,n)}}}
+ for(const k in cer)o.g.push({id:'tg'+S.a+k,t:'Cuoci '+Math.round(cer[k].q)+' g di '+CAT[k].n.toLowerCase(),s:'Per '+cer[k].w.join('; ')+(RICE.includes(k)?'. Raffreddalo entro un\'ora e mangialo entro il giorno dopo':''),m:4});
+ const L=Object.keys(cut);if(L.length)o.v.push({id:'tv'+S.a,t:'Lava e taglia le verdure',s:L.map(k=>CAT[k].n.toLowerCase()+' '+Math.ceil(cut[k].q/10)*10+' g').join(', '),m:5+L.length*4});return o}
+const mark=(id,on)=>{const w=structuredClone(week(wk));w.fatto=(w.fatto||[]).filter(x=>x!==id);if(on)w.fatto.push(id);setWeek(wk,w)};
+const tick=(x,f,k)=>`<label class="ck tk"><input type="checkbox" id="${esc(x.id)}" data-fatto="${esc(x.id)}" data-wk="${k}" ${f.includes(x.id)?'checked':''}><span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span></label>`;
+const onPrep=w=>w.prep??!!pref().prep;
+function remind(){const T=add(today(),1),k=mon(T),w=week(k),d=dow(T),f=w.fatto||[],o=[];
+ const kr=at(w,d+'k');if(kr&&(OATS.includes(kr.id)||kr.id==='k8'))o.push({id:'t'+d+'k'+kr.id,t:OATS.includes(kr.id)?'Inforna i baked oats per domani':'Prepara il budino di chia per domani',s:kr.n});
+ for(const s of['p','c']){const r=at(w,d+s);if(!r)continue;scan(r.ing);const i=r.ing.find(i=>(CAT[i.k]?.w||i.w)==='p');if(i)o.push({id:'r'+d+s+r.id,t:'Se hai '+i.n.toLowerCase().replace(/ \(.*/,'')+' in freezer, spostalo in frigo',s:'Per '+SN[s].toLowerCase()+' di domani: '+r.n})}
+ const lp=at(w,d+'p');if(lp&&lp.t>20&&lp.p&&d<5&&!(onPrep(w)&&f.some(x=>x==='t'+d+'p'+lp.id)))o.push({id:'l'+d+lp.id,t:'Se domani pranzi fuori, cucina già stasera',s:lp.n+' ('+lp.t+' min)'});
+ const nx=mon(add(today(),1));if(dow(today())===6&&onPrep(week(nx)))o.unshift({id:'q'+nx,t:'Oggi è il giorno del meal prep',s:'Trovi la routine nella sezione Meal prep'});
+ return o.length?`<section class="box rem"><div><h2>Stasera, per domani</h2>${o.map(x=>tick(x,f,k)).join('')}</div></section>`:''}
+function boxForm(sel,alt=''){const w=week(wk),b=sel||learn(w.box),last=Object.keys(ST.set).filter(k=>k!==wk&&ST.set[k].box?.length).sort().pop();
+ const ck=k=>`<label class="ck"><input type="checkbox" id="bx-${k}" data-box="${k}" ${b.includes(k)?'checked':''}>${CAT[k].n}</label>`;
+ show(`<h2>La cassetta della settimana</h2><p style="color:var(--soft);margin:6px 0 16px">${nice(wk)} – ${nice(add(wk,6))}${wk===mon(today())?'. Il menu cambia da oggi in poi':''}. I pasti bloccati restano.</p><form id="bf">
+ ${last?'<button type="button" data-act="last">Come l\'ultima volta</button>':''}<div><h3>Formaggi</h3><div class="bxs">${CH.map(ck).join('')}</div></div><div><h3>Verdure</h3><div class="bxs">${Object.keys(BX).filter(k=>!k.startsWith('x:')).sort((a,b)=>CAT[a].n.localeCompare(CAT[b].n,'it')).map(ck).join('')}</div></div>
+ <label>Altre verdure<span class="hint">Separale con una virgola</span><input id="bxo" maxlength="200" value="${esc(alt||b.filter(k=>k.startsWith('x:')).map(k=>k.slice(2)).join(', '))}" placeholder="Es. pastinaca"></label>
+ <div class="row"><button class="pri">Fai il menu con la cassetta</button>${b.length&&w.box?.length?'<button type="button" data-act="nobox">Togli la cassetta</button>':''}</div></form>`)}
+const ticked=()=>[...document.querySelectorAll('[data-box]:checked')].map(e=>e.dataset.box);
+function readBox(){const b=ticked();for(const t of $('bxo').value.split(',').map(x=>x.trim()).filter(Boolean)){const k=[...CH,...Object.keys(BX)].find(k=>norm(CAT[k].n)===norm(t)||(words(t).length===1&&words(CAT[k].n).length===1&&hit(t,words(CAT[k].n)[0])));const id=k||'x:'+t[0].toUpperCase()+t.slice(1).toLowerCase();if(!b.includes(id))b.push(id)}return b}
+function applyBox(box,casa){const w=structuredClone(week(wk)),t=today();for(const s in w.veg||{})if(add(wk,+s[0])>=t)delete w.veg[s];
+ const P=pref(),fix={};for(const s in w.m)if(add(wk,+s[0])<t||(w.pin.includes(s)&&rec(w.m[s])&&fits(rec(w.m[s]),P))||(w.m[s]==='-'&&!P.off.includes(s)&&P.sp)||!main(s))fix[s]=w.m[s];
+ w.box=learn(box);if(casa)w.casa=casa;w.m=gen(wk,fix,w.v,w.box,w.casa);dlg.close();setWeek(wk,w,casa?casa.length?'Menu fatto con quello che hai in casa.':'Elenco svuotato. Ho rifatto il menu.':box.length?'Menu fatto con la cassetta.':'Cassetta tolta. Ho rifatto il menu.')}
+const V={
+settimana(){const w=week(wk),t=today(),c=mon(t),d=wn(wk)-wn(c);
+ $('head').innerHTML=`<div><h1>${nice(wk)} – ${nice(add(wk,6))}</h1><p>${pref().lg?'Porzioni leggere attive. ':''}${d?d===1?'La prossima settimana è già pronta.':d<0?'Settimana passata.':'Tra '+d+' settimane.':'Il menu della settimana è pronto. Tocca un pasto per vedere la ricetta o cambiarlo.'}</p></div><div class="row"><button data-act="go" data-d="-7" aria-label="Settimana precedente" ${ST.set[add(wk,-7)]||wk>c?'':'disabled'}>←</button>${d?'<button data-act="now">Oggi</button>':''}<button data-act="go" data-d="7" aria-label="Settimana successiva" ${d>7?'disabled':''}>→</button>${d<0?'':'<button data-act="tipo">Usa la mia settimana tipo</button><button class="pri" data-act="redo">Rifai il menu</button>'}</div>`;
+ const n={};for(const s in w.m)if(main(s)){const r=rec(w.m[s]);if(r)n[r.g]=(n[r.g]||0)+1}
+ const tot=Object.values(n).reduce((a,b)=>a+b,0),D=pref().dieta,mx=Math.max(4,...Object.values(n));
+ return(mode!=='wait'&&!Object.keys(ST.pref).length?`<p class="row" style="justify-content:space-between;margin-bottom:16px"><span>Dimmi per quante persone cucini e cosa non mangi: il menu si adatta.</span><a class="b" style="text-decoration:none" href="#preferenze">Imposta le preferenze</a></p>`:'')+(wk===c?remind():'')+boxCard(w)+'<div class="days">'+GG.map((g,i)=>{const k=add(wk,i);return`<section class="day ${k===t?'now':k<t?'old':''}"><div><h3>${k===t?'Oggi':g}</h3><span>${k===t?g+' ':''}${nice(k)}</span></div>${SL.map(s=>cell(w,i+s)).join('')}${snack(w,i)}</section>`}).join('')+'</div>'+
+ `<section class="sec"><h2>Equilibrio della settimana</h2><p>Da dove arrivano le proteine nei ${tot} pranzi e cene in programma. ${D==='o'?'Accanto, le volte consigliate per una settimana intera.':'Le quote sono ripartite sulla dieta che hai scelto.'}</p><div class="bal">${Object.keys(TG[D]).map(g=>{const x=n[g]||0,[a,b]=RANGE[g];return`<div>${G[g]}<br><b>${x}</b><i><u style="width:${x/mx*100}%"></u></i><small>${D==='o'?'Consigliate '+(b?a+'-'+b:a+' o più'):x===1?'pasto':'pasti'}</small></div>`}).join('')}</div>
+ <p style="margin-top:20px">Ogni pranzo e cena unisce cereali o patate, una fonte proteica e verdura. Porzioni per adulti sani, circa 2000 kcal al giorno, da <a style="color:inherit" href="https://www.cuore.iss.it/prevenzione/pdf/brochure-alimentazione.pdf">ISS</a>; frequenze ispirate a <a style="color:inherit" href="https://www.smartfood.ieo.it/media/dlvn1qvf/smartfood-tab-porzioni-e-frequenze-semplificata.pdf">SmartFood IEO</a>. Con patologie, allergie o in gravidanza segui il parere del medico.</p></section>`},
+ricette(){$('head').innerHTML=`<div><h1>Ricettario</h1><p>Il menu pesca da qui. Aggiungi le tue ricette e nascondi quelle che non ti piacciono.</p></div><button class="pri" data-act="new">Aggiungi ricetta</button>`;
+ return`<div class="filt"><label>Cerca<input id="q" type="search" value="${esc(q)}" placeholder="Nome o ingrediente"></label><label>Tipo<select id="fg"><option value="">Tutte</option>${Object.entries(G).filter(([k])=>k!=='B').map(([k,n])=>`<option value="${k}" ${fg===k?'selected':''}>${n}</option>`).join('')}<option value="my" ${fg==='my'?'selected':''}>Le mie</option><option value="no" ${fg==='no'?'selected':''}>Nascoste</option></select></label></div><div id="list">${list(q,fg,'rec')}</div>`},
+spesa(){const L=shop(),sp=ST.spe[wk]||{},ok=sp.ok||[],ex=sp.extra||[],n=pref().per,left=L.filter(x=>!'bzh'.includes(x.w)&&!ok.includes(x.id)).length+ex.filter(e=>!e.ok).length;
+ $('head').innerHTML=`<div><h1>Lista della spesa</h1><p>${nice(wk)} – ${nice(add(wk,6))}, per ${n===1?'1 persona':n+' persone'}. ${left?left===1?'Manca 1 prodotto.':'Mancano '+left+' prodotti.':'Hai preso tutto.'}</p></div><div class="row"><button data-act="go" data-d="-7" aria-label="Settimana precedente" ${ST.set[add(wk,-7)]||wk>mon(today())?'':'disabled'}>←</button><button data-act="go" data-d="7" aria-label="Settimana successiva">→</button><button class="pri" data-act="copy">Copia lista</button></div>`;
+ return`${wk===mon(today())?`<label class="ck" style="margin-bottom:14px"><input type="checkbox" id="left" ${onlyLeft?'checked':''}>Solo i pasti da oggi in poi</label>`:''}<div class="shop">${Object.keys(W).map(w=>{const a=L.filter(x=>x.w===w);return a.length?`<section><h2>${W[w]}</h2>${a.map(x=>`<label class="ck"><input type="checkbox" data-shop="${esc(x.id)}" ${ok.includes(x.id)?'checked':''}><span>${esc(x.n)}</span><em>${w==='b'?'':x.qt}</em></label>`).join('')}</section>`:''}).join('')}
+ <section><h2>Aggiunte da te</h2>${ex.map((e,i)=>`<div class="row" style="flex-wrap:nowrap"><label class="ck" style="flex:1"><input type="checkbox" data-ex="${i}" ${e.ok?'checked':''}><span>${esc(e.t)}</span></label><button data-act="exdel" data-i="${i}" aria-label="Togli ${esc(e.t)}">Togli</button></div>`).join('')}<form id="exf" style="display:flex;gap:8px;margin-top:10px"><input id="ext" aria-label="Prodotto da aggiungere" placeholder="Es. caffè" maxlength="80"><button class="pri" style="flex:none">Aggiungi</button></form></section></div>`},
+prep(){const w=week(wk),c=mon(today()),on=onPrep(w),f=w.fatto||[],SS=sess(wk,w),past=add(wk,6)<today();
+ $('head').innerHTML=`<div><h1>Meal prep</h1><p>Settimana ${nice(wk)} – ${nice(add(wk,6))}. ${on?'La routine segue il tuo menu e si aggiorna se lo cambi.':'Decidi tu, settimana per settimana.'}</p></div><div class="row"><button data-act="go" data-d="-7" aria-label="Settimana precedente" ${ST.set[add(wk,-7)]||wk>c?'':'disabled'}>←</button><button data-act="go" data-d="7" aria-label="Settimana successiva" ${wk>add(c,7)?'disabled':''}>→</button>${past?'':`<button class="${on?'':'pri'}" data-act="prepon">${on?'Questa settimana no':'Faccio meal prep'}</button>`}</div>`;
+ const opt=`<section class="diet"><h2>Come lo vuoi fare?</h2><div class="pref" style="gap:16px 32px"><label>Quante sessioni<select id="prepn"><option value="1">Una, la domenica</option><option value="2" ${pref().prepn===2?'selected':''}>Due, domenica e mercoledì</option></select></label><label class="ck" style="align-self:end"><input type="checkbox" id="prepall" ${pref().prep?'checked':''}>Attivo tutte le settimane</label></div><p>Ogni sessione copre i tre giorni successivi, perché il cibo cotto in frigo dura 2-3 giorni. Gli altri pasti li cucini al momento.</p></section>`;
+ if(!on)return`<section class="diet"><h2>Un paio d'ore in cucina, meno lavoro ogni sera</h2><p>Se lo attivi, ti preparo una lista ordinata: cosa cuocere, quali salse e zuppe fare in anticipo e quali verdure lavare e tagliare per i piatti in programma. Se non ti va, il menu resta com'è.</p></section>`+opt;
+ return(SS.length?SS.map(S=>{const o=tasks(w,S),A=[...o.g,...o.p,...o.k,...o.v],m=A.reduce((a,x)=>a+x.m,0)+(o.g.length||o.p.length||o.k.length?15:0),n=A.filter(x=>f.includes(x.id)).length;
+  return`<section class="ses"><h2>${S.d===today()?'Oggi':GG[dow(S.d)]+' '+nice(S.d)}</h2><p>Per i pasti da ${GG[S.a].toLowerCase()} a ${GG[S.b].toLowerCase()}. ${A.length?`Circa ${Math.floor(m/60)?Math.floor(m/60)+' h ':''}${m%60?Math.round(m%60/5)*5+' min':''} (stima), ${n} di ${A.length} fatti.`:'Niente da preparare in anticipo.'}</p>${[['g','Metti a cuocere i cereali'],['p','Prepara salse, zuppe e piatti pronti'],['k','Prepara le colazioni'],['v','Pensa alle verdure']].filter(([k])=>o[k].length).map(([k,t])=>`<h3>${t}</h3>${o[k].map(x=>tick(x,f,wk)).join('')}`).join('')}</section>`}).join(''):'<p>Questa settimana non resta niente da preparare in anticipo.</p>')+
+ `<section class="diet"><h2>Come conservare</h2><p>Metti tutto in frigo entro due ore dalla cottura, in contenitori chiusi, e mangialo entro 2-3 giorni, come indica l'<a style="color:inherit" href="https://www.unionesarda.it/salute/natale-avanzi-dei-cibi-in-frigorifero-la-raccomandazione-delliss-non-piu-di-3-giorni-ht0u0r35">Istituto Superiore di Sanità</a>. Il riso è più delicato: raffreddalo entro un'ora, mangialo entro 24 ore e scaldalo una volta sola (<a style="color:inherit" href="https://www.foodstandards.gov.scot/consumers/food-safety/at-home/rice">Food Standards Scotland</a>). Scalda solo la porzione che mangi, finché è ben calda anche al centro.</p></section>`+opt},
+preferenze(){const P=pref();$('head').innerHTML=`<div><h1>Preferenze</h1><p>Impostale una volta. Ogni modifica aggiorna il menu da oggi in poi.</p></div>`;
+ const L=Math.min(P.lg,P.per);
+ return`<section class="diet"><h2>Quanto vuoi mangiare?</h2><div class="row" role="group" aria-label="Porzioni"><button data-act="port" data-l="0" aria-pressed="${!L}">Porzioni giuste</button><button data-act="port" data-l="1" aria-pressed="${!!L}">Porzioni leggere</button></div>
+ ${L&&P.per>1?`<label>Chi mangia leggero<select id="lg">${Array.from({length:P.per},(_,i)=>`<option value="${i+1}" ${L===i+1?'selected':''}>${i+1===P.per?'Tutti':i?i+1+' persone':'1 persona'}</option>`).join('')}</select></label>`:''}
+ <p>${L?'Pasta, riso, pane, patate e condimenti scendono di circa un terzo. Verdura, proteine e spuntini restano uguali. In media sono circa 250-300 kcal in meno al giorno (stima). Non usarle sotto i 18 anni, in gravidanza o allattamento, o se hai o hai avuto un disturbo alimentare. Se vuoi perdere peso, fatti seguire da un medico o da un nutrizionista.':'Porzioni standard per adulti sani. Con quelle leggere hai un piccolo deficit calorico: ricette e spesa si adattano da sole.'}</p></section>
+ <div class="pref"><div><label>Persone a tavola<select id="per">${[1,2,3,4,5,6,7,8].map(n=>`<option ${n===P.per?'selected':''}>${n}</option>`)}</select></label><p>Cambia le quantità di ricette e spesa.</p></div>
+ <div><label>Alimentazione<select id="dieta">${Object.entries({o:'Pesce, uova e carne macinata',p:'Pesce sì, carne no',v:'Vegetariana',n:'Vegana'}).map(([k,n])=>`<option value="${k}" ${P.dieta===k?'selected':''}>${n}</option>`).join('')}</select></label>${P.dieta==='n'?'<p>Una dieta vegana richiede un integratore di vitamina B12: parlane con il medico.</p>':''}</div>
+ <div><label>Tempo massimo nei giorni feriali<select id="min">${[20,30,45].map(n=>`<option value="${n}" ${P.min===n?'selected':''}>${n} minuti</option>`).join('')}</select></label><p>Le ricette più lunghe finiscono nel weekend, se possibile.</p></div>
+ <div><label>Ingredienti da evitare<input id="evita" value="${esc(P.evita)}" placeholder="Es. funghi, finocchi" maxlength="200"></label><p>Separali con una virgola.</p></div>
+ <div><h3>Escludi ricette con</h3>${Object.entries(FL).map(([k,n])=>`<label class="ck"><input type="checkbox" id="al${k}" data-al="${k}" ${P.senza.includes(k)?'checked':''}>${n}</label>`).join('')}<p>Il filtro guarda gli ingredienti delle ricette. Se hai un'allergia, controlla sempre le etichette.</p></div>
+ <div><h3>Pasti da programmare</h3><table><tr><th></th>${SL.map(s=>`<th class="c">${SN[s]}</th>`).join('')}</tr>${GG.map((g,d)=>`<tr><th>${g}</th>${SL.map(s=>`<td><label><input type="checkbox" id="off${d+s}" data-off="${d+s}" aria-label="${g}, ${SN[s]}" ${P.off.includes(d+s)?'':'checked'}></label></td>`).join('')}</tr>`).join('')}</table><p>Togli la spunta ai pasti che fai sempre fuori casa.</p><label class="ck" style="margin-top:8px"><input type="checkbox" id="sp" ${P.sp?'checked':''}>Programma anche gli spuntini</label></div></div>`}};
+function list(q,f,act,extra=''){const P=pref(),ws=words(q);let a=all().filter(r=>!gone(r.id)).filter(r=>f==='my'?r.my:f==='no'?P.no.includes(r.id):f==='PC'?!'KM'.includes(r.g):!f||r.g===f).filter(r=>ws.every(w=>[r.n,...r.ing.map(i=>i.n)].some(n=>words(n).some(x=>x.startsWith(stem(w))))));
+ if(act==='pick')a=a.filter(r=>fits(r,P));
+ return a.length?`<div class="grid">${a.map(r=>{const no=P.no.includes(r.id),bad=!fits(r,P);return`<button class="m ${act==='rec'&&(no||bad)?'off':''}" data-act="${act}" data-id="${esc(r.id)}" ${extra}>${plate(r)}<span><b>${esc(r.n)}</b><small>${G[r.g]}, ${r.t} min</small><small>${no?'Nascosta dal menu':bad?'Esclusa dalle preferenze':!whole(r)?'Da completare':S[r.s]}</small></span></button>`}).join('')}</div>`:`<p>${f==='my'&&!q?'Non hai ancora aggiunto ricette.':'Nessuna ricetta trovata.'}</p>`}
+function shop(){const w=week(wk),o={},t=today();for(const s in w.m){if(onlyLeft&&wk===mon(t)&&add(wk,+s[0])<t)continue;const r=at(w,s);if(!r)continue;scan(r.ing);const n=ppl(w,s);for(const i of r.ing){const id=(i.k||norm(i.n).trim())+'|'+i.u,x=o[id]??={id,n:i.n,u:i.u,q:0,w:(w.box||[]).includes(i.k||i.j)?'z':i.k?CAT[i.k].w:i.w||'x'};x.q+=qty(r,i,n)}}
+ for(const c of w.casa||[])for(const x of Object.values(o))if(c.k&&x.id.split('|')[0]===c.k&&x.w!=='z'){if(!c.q||c.u!==x.u||c.q>=x.q*.95)x.w='h';else{x.q-=c.q;x.n+=' (oltre a quello che hai)'}}
+ return Object.values(o).map(x=>({...x,qt:nq({q:x.u==='pz'?Math.ceil(x.q-1e-9):Math.ceil(x.q/10)*10,u:x.u},1)})).sort((a,b)=>a.n.localeCompare(b.n,'it'))}
+function render(){const a=document.activeElement,id=$('main').contains(a)&&a.id,sel=id&&a.selectionStart,val=id&&(a.type==='text'||a.type==='search')?a.value:null;
+ $('main').innerHTML=V[view]();for(const l of document.querySelectorAll('nav a'))l.hash==='#'+view?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current');
+ if(id&&$(id)){const e=$(id);if(val!==null)e.value=val;e.focus({preventScroll:true});if(val!==null)try{e.setSelectionRange(sel,sel)}catch{}}
+ $('note').hidden=mode!=='local'||!window.claude;$('note').firstChild.textContent='Non riesco a collegarmi ai dati salvati: per ora le modifiche restano solo su questo dispositivo.'}
+
+/* ---------- Finestre ---------- */
+const X='<button class="x" data-act="close">Chiudi</button>',dlg=$('dlg');
+const show=h=>{dlg.innerHTML=`<div class="dl">${X}${h}</div>`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0};
+const ingOf=(r,t)=>r.ing.filter(i=>(CAT[i.k]?.t)===t).map(i=>i.n.replace(/ \(.*| in barattolo.*/,'').toLowerCase()).join(', ');
+function body(r){const n=pref().per,p=[['Verdura','v'],['Cereali o patate','c'],['Proteine','p'],['Frutta','f']].map(([l,t])=>[l,ingOf(r,t)]).filter(x=>x[1]);
+ return`<div class="top">${plate(r)}<div><h2>${esc(r.n)}</h2><p>${G[r.g]}, ${r.t} minuti. ${S[r.s]}.</p>${p.length?`<ul>${p.map(([l,x])=>`<li><b>${l}:</b> ${esc(x)}</li>`).join('')}</ul>`:''}</div></div>`}
+const more=(r,n=pref().per)=>{scan(r.ing);const L=r.g==='M'?0:nl(n),c=L&&L<n?r.ing.filter(i=>light(r,i)!==i.q):[];return`<div class="two"><div><h3>Per ${n===1?'1 persona':n+' persone'}</h3><ul>${r.ing.map(i=>`<li><span>${esc(i.n)}</span><em>${nq({...i,q:qty(r,i,n)},1)}</em></li>`).join('')}</ul>${L?`<p style="color:var(--soft)">${L===n?n===1?'Porzione leggera.':'Porzioni leggere.':`Nel piatto leggero: ${c.map(i=>esc(i.n.toLowerCase())+' '+nq({...i,q:light(r,i)},1)).join(', ')}. Negli altri: ${c.map(i=>nq(i,1)).join(', ')}.`}</p>`:''}</div><div><h3>Preparazione</h3><ol>${r.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${r.tip?`<p class="msg">${esc(r.tip)}</p>`:''}</div></div>`};
+function meal(s){const w=week(wk),r=at(w,s),pin=w.pin.includes(s);
+ show(`<p style="color:var(--soft)">${GG[s[0]]} ${nice(add(wk,+s[0]))}, ${SN[s[1]].toLowerCase()}</p>${r?body(r):`<h2 style="margin:8px 0 18px">${w.m[s]==='-'?'Mangi fuori casa':'Nessuna ricetta adatta'}</h2>`}<div class="row">${r?`<button class="pri" data-act="swap" data-s="${s}">Cambia</button>`:''}<button data-act="choose" data-s="${s}">Scegli io</button>${r?`<button data-act="pin" data-s="${s}" aria-pressed="${pin}">${pin?'Sblocca':'Blocca'}</button><button data-act="out" data-s="${s}">Mangio fuori</button>`:''}</div>${r?`<label style="display:block;max-width:240px;margin-top:18px">Persone per questo pasto<select id="osp" data-s="${s}">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>`<option ${n===ppl(w,s)?'selected':''}>${n}</option>`).join('')}</select></label>`+((w.fatto||[]).includes('t'+s+r.id)?'<p class="msg" style="margin-top:16px">Una parte è già pronta dal meal prep: '+esc((PREP[r.id]?.[0]||'colazione preparata in anticipo').toLowerCase())+'.</p>':'')+more(r,ppl(w,s)):''}`)}
+function choose(s){show(`<h2>Scegli per ${GG[s[0]].toLowerCase()}, ${SN[s[1]].toLowerCase()}</h2><label style="display:block;margin:16px 0">Cerca<input id="pq" type="search" data-s="${s}" placeholder="Nome o ingrediente"></label><div id="plist">${plist('',s)}</div>`)}
+const plist=(q,s)=>{const h=list(q,kind(s)||'PC','pick',`data-s="${s}"`);return h};
+function recipe(id){const r=rec(id);if(!r)return dlg.close();const no=pref().no.includes(id),base=BASE.some(b=>b.id===id);
+ show(body(r)+`<div class="row"><button data-act="edit" data-id="${esc(id)}">Modifica</button><button data-act="hide" data-id="${esc(id)}">${no?'Rimetti nel menu':'Non proporla più'}</button>${r.my?`<button data-act="del" data-id="${esc(id)}">${base?"Ripristina l'originale":'Elimina'}</button>`:''}</div>${whole(r)?'':'<p class="msg" style="margin-top:16px">Mancano verdura o cereali: la trovi in "Scegli io", ma il menu automatico non la propone.</p>'}`+more(r))}
+const line=i=>(i.q?String(+(i.q).toFixed(2)).replace('.',',')+(i.u==='pz'?'':' '+i.u)+' ':'')+i.n;
+function form(d){draft=d;show(`<h2 style="margin-bottom:16px">${d.id?'Modifica ricetta':'Nuova ricetta'}</h2><form id="rf"><label>Nome<input id="fn" required maxlength="80" value="${esc(d.n)}"></label>
+ <label class="t">Tipo<select id="fgr">${Object.entries(G).filter(([k])=>k!=='B').map(([k,n])=>`<option value="${k}" ${d.g===k?'selected':''}>${n}</option>`).join('')}</select></label><label class="t">Minuti<input id="ft" type="number" min="1" max="600" required value="${esc(d.t)}"></label><label class="t">Per quante persone<input id="fp" type="number" min="1" max="20" required value="${esc(d.per)}"></label>
+ <label>Stagione<select id="fs">${Object.entries(S).map(([k,n])=>`<option value="${k}" ${d.s===k?'selected':''}>${n}</option>`).join('')}</select></label>
+ <label>Ingredienti<span class="hint">Uno per riga, con la quantità davanti. Es. 160 g pasta</span><textarea id="fi" rows="7" required>${esc(d.i)}</textarea></label>
+ <div class="msg" id="fm" role="status"></div>
+ <div class="h"><b>Contiene anche</b>${[['v','Verdura'],['c','Cereali o patate']].map(([k,n])=>`<label class="ck"><input type="checkbox" id="fc${k}" ${d[k]?'checked':''}>${n}</label>`).join('')}<label class="ck"><input type="checkbox" id="fl" ${d.p?'checked':''}>Comoda da portare a pranzo</label></div>
+ <div class="h"><b>Altri allergeni</b>${Object.entries(FL).map(([k,n])=>`<label class="ck"><input type="checkbox" id="fa${k}" ${(d.al||'').includes(k)?'checked':''}>${n}</label>`).join('')}</div>
+ <label>Preparazione<span class="hint">Un passaggio per riga</span><textarea id="fst" rows="5">${esc(d.st)}</textarea></label><div class="row"><button class="pri">Salva ricetta</button><button type="button" data-act="close">Annulla</button></div></form>`);check()}
+const parse=(t,per)=>t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{l=l.replace(/^(\d+)\/(\d+)/,(x,a,b)=>+b?String(+(a/b).toFixed(3)):x);const m=l.match(/^(\d+(?:[.,]\d+)?|½|¼)?\s*(?:(kg|gr?|ml|cl|l)\b\.?)?\s*(?:di\s+)?(.+)$/i);if(!m||(!m[1]&&m[2]))return{n:l,q:0,u:'q'};
+ let x=m[1]?({'½':.5,'¼':.25}[m[1]]||+m[1].replace(',','.')):0,u=(m[2]||'').toLowerCase();if(u==='kg'||u==='l')x*=1000;if(u==='cl')x*=10;u=!x?'q':!u?'pz':/l/.test(u)?'ml':'g';
+ const n=m[3].trim(),k=Object.keys(CAT).find(k=>norm(CAT[k].n)===norm(n)&&(CAT[k].u===u||!x));return{...(k?{k}:{}),n,q:x/per,u:k?CAT[k].u:u}});
+const read=()=>({id:draft.id,n:$('fn').value.trim(),g:$('fgr').value,t:$('ft').value,per:$('fp').value,s:$('fs').value,i:$('fi').value,v:$('fcv').checked,c:$('fcc').checked,p:$('fl').checked,al:Object.keys(FL).filter(k=>$('fa'+k).checked).join(''),st:$('fst').value});
+function check(){const d=read(),ing=parse(d.i,+d.per||1),s=scan(ing),v=s.v||d.v,c=s.c||d.c,al=Object.keys(FL).filter(k=>s.a.includes(k)).map(k=>FL[k].toLowerCase());
+ $('fm').textContent=(!ing.length?'Scrivi gli ingredienti e controllo se il piatto è completo.':d.g==='M'?'Spuntino: frutta, verdura, yogurt o una piccola manciata di frutta secca.':d.g==='K'?'Colazione: aggiungi un cereale, un latticino o bevanda di soia, e un frutto.':v&&c?'Piatto completo: cereali, proteine e verdura ci sono.':`Manca${!v&&!c?'no verdura (circa 200 g a testa) e cereali (circa 80 g a testa)':!v?' la verdura: circa 200 g a testa':'no i cereali: circa 80 g a testa, o 200 g di patate'}. Puoi salvarla, ma il menu automatico non la proporrà.`)+(al.length?' Allergeni riconosciuti: '+al.join(', ')+'.':'')}
+let tt;function toast(t,u){undo=u||null;$('toast').innerHTML=`<span>${esc(t)}</span>${u?'<button data-act="undo">Annulla</button>':''}`;(dlg.open?dlg:document.body).append($('toast'));$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,7000)}
+dlg.addEventListener('close',()=>{draft=null;document.body.append($('toast'))});
+
+/* ---------- Azioni ---------- */
+const edit=(s,id,msg)=>{const w=structuredClone(week(wk));w.m[s]=id;setWeek(wk,w,msg)};
+const A={frigo(){if(!can())return;fr=structuredClone(week(wk).casa||[]);frigo()},frdel(b){fr.splice(+b.dataset.i,1);frows()},frigook(){if($('ft1').value.trim())fradd();if(!fr.length&&!(week(wk).casa||[]).length){$('fw').textContent='Aggiungi almeno una cosa.';return}applyBox(week(wk).box||[],fr)},
+ prepon(){if(!can())return;const w=week(wk);setWeek(wk,{...w,prep:!onPrep(w)})},box(){if(can())boxForm()},nobox:()=>applyBox([]),last(){const l=Object.keys(ST.set).filter(k=>k!==wk&&ST.set[k].box?.length).sort().pop();boxForm(learn(ST.set[l].box))},port(b){savePref({lg:+b.dataset.l?pref().per:0})},tipo(){if(!can())return;const P=pref(),w=week(wk),fix={},t=today();let salt=0;for(const s in w.m)if(add(wk,+s[0])<t||(w.pin.includes(s)&&rec(w.m[s]))||w.m[s]==='-')fix[s]=w.m[s];
+  for(const[s,id]of TIPO)if(!(s in fix)){const r=rec(id);r&&fits(r,P)&&!P.no.includes(id)?fix[s]=id:salt++}
+  setWeek(wk,{...w,m:gen(wk,fix,w.v,w.box,w.casa)},'Settimana tipo inserita da lunedì a venerdì'+(wk===mon(t)?', a partire da oggi':'')+'.'+(salt?' Dove le tue preferenze escludono un piatto, ne ho messo un altro.':''))},close:()=>dlg.close(),undo(){$('toast').hidden=true;const u=undo;undo=null;u?.();if(dlg.open&&!draft)dlg.close()},
+ go(b){wk=add(wk,+b.dataset.d);render()},now(){wk=mon(today());render()},
+ redo(){if(can())setWeek(wk,redo(wk,true),'Menu rifatto. I pasti bloccati e i giorni passati restano uguali.')},
+ meal:b=>meal(b.dataset.s),choose:b=>choose(b.dataset.s),
+ swap(b){if(!can())return;const s=b.dataset.s,w=week(wk),cur=rec(w.m[s]),P=pref(),lim=r=>+s[0]>4||!main(s)||r.t<=P.min,ids=Object.values(w.m);
+  let L=pool(wk,cur.g,w.box).filter(r=>r.id===cur.id||(lim(r)&&!ids.includes(r.id)));if(w.box?.length){const B=L.filter(r=>r.id===cur.id||cover(r,w.box)>=.6);if(B.length>1)L=B}if(L.length<2)L=pool(wk,cur.g).filter(r=>r.id===cur.id||lim(r));
+  L.sort((a,b)=>hash(a.id)-hash(b.id));const n=L[(L.findIndex(r=>r.id===cur.id)+1)%L.length];if(!n||n.id===cur.id)return toast('Non ho altre ricette di questo tipo. Prova con "Scegli io".');
+  edit(s,n.id);meal(s)},
+ pin(b){if(!can())return;const s=b.dataset.s,w=structuredClone(week(wk));w.pin=w.pin.includes(s)?w.pin.filter(x=>x!==s):[...w.pin,s];setWeek(wk,w);meal(s)},
+ out(b){if(!can())return;dlg.close();edit(b.dataset.s,'-','Pasto tolto dal menu e dalla spesa.')},
+ pick(b){if(!can())return;dlg.close();edit(b.dataset.s,b.dataset.id,'Pasto aggiornato.')},
+ rec:b=>recipe(b.dataset.id),new:()=>form({n:'',g:'L',t:30,per:pref().per,s:'',i:'',st:'',v:false,c:false,p:false,al:''}),
+ edit(b){const r=rec(b.dataset.id);form({id:r.id,n:r.n,g:r.g,t:r.t,per:1,s:r.s,i:r.ing.map(line).join('\n'),st:r.st.join('\n'),v:!!r.v,c:!!r.c,p:!!r.p,al:r.al||''})},
+ hide(b){if(!can())return;const id=b.dataset.id,no=pref().no,h=no.includes(id);put('pref','',{...pref(),no:h?no.filter(x=>x!==id):[...no,id]});
+  const c=mon(today());if(!h)for(const k of new Set([c,...Object.keys(ST.set)]))if(k>=c&&Object.entries(week(k).m).some(([s,x])=>x===id&&add(k,+s[0])>=today())){const w=structuredClone(week(k));for(const s in w.m)if(w.m[s]===id&&add(k,+s[0])>=today()){const g=rec(id).g,L=pool(k,g).filter(r=>!Object.values(w.m).includes(r.id)),L2=L.length?L:pool(k);w.m[s]=(L2.find(r=>(kind(s)?r.g===kind(s):!'KM'.includes(r.g)))||{id:'?'}).id;w.pin=w.pin.filter(x=>x!==s)}put('set',k,w)}
+  dlg.close();render();toast(h?'Ricetta rimessa nel menu.':'Non la proporrò più. La ritrovi tra le nascoste.')},
+ del(b){if(!can())return;const id=b.dataset.id,old=ST.ric[id];put('ric',id,null);dlg.close();render();toast('Fatto.',()=>{put('ric',id,old);render()})},
+ exdel(b){if(!can())return;const sp=structuredClone(ST.spe[wk]);sp.extra.splice(+b.dataset.i,1);put('spe',wk,sp);render()},
+ async copy(){const L=shop(),ok=ST.spe[wk]?.ok||[];const t=Object.keys(W).map(w=>{const a=L.filter(x=>x.w===w&&!'zh'.includes(w)&&!ok.includes(x.id));return a.length?W[w]+'\n'+a.map(x=>'- '+x.n+(w==='b'?'':' '+x.qt)).join('\n'):''}).concat((ST.spe[wk]?.extra||[]).filter(e=>!e.ok).map(e=>'- '+e.t).join('\n')).filter(Boolean).join('\n\n');
+  try{await navigator.clipboard.writeText(t);toast('Lista copiata: incollala dove vuoi.')}catch{show('<h2>Copia la lista</h2><textarea id="ct" rows="16" readonly style="margin-top:14px"></textarea>');$('ct').value=t;$('ct').select()}}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)A[b.dataset.act](b);else if(e.target===dlg&&!draft)dlg.close()});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){q=t.value;$('list').innerHTML=list(q,fg,'rec')}if(t.id==='pq')$('plist').innerHTML=plist(t.value,t.dataset.s);if(t.closest('#rf')){check();snap()}if(t.closest('#bf,#ff'))snap()});
+document.addEventListener('change',e=>{const t=e.target,P=pref(),d=t.dataset;
+ if(t.id==='fg'){fg=t.value;$('list').innerHTML=list(q,fg,'rec')}
+ else if(t.id==='left'){onlyLeft=t.checked;render()}
+ else if(t.id==='per'||t.id==='min')savePref(t.id==='per'?{per:+t.value,lg:P.lg>=P.per?+t.value:P.lg}:{min:+t.value});else if(t.id==='lg')savePref({lg:+t.value});else if(t.id==='sp')savePref({sp:t.checked});else if(t.id==='dieta'||t.id==='evita')savePref({[t.id]:t.value.trim()});
+ else if(t.id==='osp'){if(!can())return;const w=structuredClone(week(wk));w.osp={...w.osp,[d.s]:+t.value};if(+t.value===P.per)delete w.osp[d.s];setWeek(wk,w);meal(d.s);$('osp').focus()}
+ else if(d.fp)fr[+d.fp].p=t.checked;
+ else if(d.fatto){if(!can())return render();const o=wk;wk=d.wk;mark(d.fatto,t.checked);wk=o;render()}
+ else if(t.id==='prepn')savePref({prepn:+t.value});else if(t.id==='prepall')savePref({prep:t.checked});
+ else if(d.al)savePref({senza:t.checked?[...P.senza,d.al]:P.senza.filter(x=>x!==d.al)});
+ else if(d.off)savePref({off:t.checked?P.off.filter(x=>x!==d.off):[...P.off,d.off]});
+ else if(d.shop||d.ex){if(!can())return render();const sp={ok:[],extra:[],...structuredClone(ST.spe[wk]||{})};if(d.shop)sp.ok=t.checked?[...sp.ok,d.shop]:sp.ok.filter(x=>x!==d.shop);else sp.extra[+d.ex].ok=t.checked;put('spe',wk,sp);render()}});
+document.addEventListener('submit',e=>{e.preventDefault();if(!can())return;
+ if(e.target.id==='ff'){if(!fradd())$('fw').textContent='Scrivi prima il nome di un alimento.';return}
+ if(e.target.id==='bf'){const b=readBox();if(!b.length)return toast('Segna almeno una verdura o un formaggio.');return applyBox(b)}
+ if(e.target.id==='exf'){const t=$('ext').value.trim();if(!t)return;const sp={ok:[],extra:[],...structuredClone(ST.spe[wk]||{})};sp.extra.push({t,ok:false});$('ext').value='';put('spe',wk,sp);render();$('ext').focus()}
+ else{const d=read(),ing=parse(d.i,+d.per||1);if(!d.n||!ing.length)return;const id=d.id||'m'+Date.now().toString(36);
+  put('ric',id,{n:d.n,g:d.g,s:d.s,t:+d.t,p:d.p,v:d.v,c:d.c,al:d.al,ing,st:d.st.split('\n').map(s=>s.trim()).filter(Boolean)});dlg.close();render();toast(whole(rec(id))?'Ricetta salvata: entra nei prossimi menu.':'Ricetta salvata.')}});
+const NAV=()=>{const h=location.hash.slice(1);view=V[h]?h:'settimana';render()};
+addEventListener('hashchange',()=>{NAV();scrollTo(0,0)});
+let day=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&day!==today()){day=today();if(mode!=='wait'){keep();wk=mon(day)}render()}});
+const hot=window.claude?.hot,snap=()=>hot?.snapshot?.(()=>({wk,q,fg,onlyLeft,draft:draft&&$('rf')?read():null,fr:$('ff')?fr:null,bx:$('bf')?[ticked(),$('bxo').value]:null}));snap();
+const start=d=>{if(d?.wk)({wk,q,fg,onlyLeft}=d);NAV();connect();if(d?.draft)form(d.draft);if(d?.fr){fr=d.fr;frigo()}if(d?.bx)boxForm(d.bx[0],d.bx[1])};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>

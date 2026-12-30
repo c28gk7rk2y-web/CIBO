@@ -1,0 +1,25 @@
+{
+ "name": "Planner dei pasti",
+ "short_name": "Pasti",
+ "lang": "it",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f9d3d9",
+ "theme_color": "#6d0f35",
+ "icons": [
+  {
+   "src": "icona.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icona.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
