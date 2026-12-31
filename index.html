@@ -89,7 +89,7 @@ form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;clear:b
 {
 /* ---------- Ingredienti: chiave:nome:reparto:allergeni:tipo:colore:unità ----------
 reparti o ortofrutta, p banco pesce/carne, f frigo, c cereali e pane, d dispensa, b base
-allergeni G glutine, L latte, N frutta a guscio, E uova, S pesce, M crostacei/molluschi, C carne, A miele, O soia
+allergeni G glutine, L latte, N frutta a guscio, E uova, S pesce, M crostacei/molluschi, C carne, A miele, O soia, H arachidi
 tipo v verdura, c cereale, p proteina, f frutta */
 const CAT=Object.fromEntries(`pasta:Pasta integrale:c:G:c:#e3b768:g
 farro:Farro perlato:c:G:c:#c99a5b:g
@@ -198,6 +198,14 @@ topinambur:Topinambur:o::v:#d9c39a:g
 rucola:Rucola:o::v:#4f8f36:g
 ravanelli:Ravanelli:o::v:#d8335a:g
 primosale:Primo sale:f:L:p:#fffdf5:g
+arachidi:Burro d'arachidi 100%:d:H:::g
+tonno:Tonno al naturale in scatola, sgocciolato:d:S:p:#d9a48f:g
+noodles:Noodles di grano:c:G:c:#efd9a4:g
+tteok:Tteokbokki (gnocchi di riso coreani):c::c:#f6efe2:g
+kimchi:Kimchi:f:SM:v:#d9482b:g
+cipollotti:Cipollotti:o::v:#8fc25a:g
+gochujang:Gochujang, pasta di peperoncino coreana:b:GO:::q
+sesamo:Sesamo, olio e semi:b::::q
 lattev:Latte di riso fatto in casa:f::::ml
 farinaint:Farina integrale:d:G:::g
 farina0:Farina tipo 0:d:G:::g
@@ -348,16 +356,45 @@ s8|Mandarini|M|i|2||mandarini150|Sbuccia i mandarini.
 s9|Pera e noci|M||2||pera150 noci15|Taglia la pera e servi con le noci.
 s10|Pesca|M|e|2||pesche150|Lava la pesca e tagliala a spicchi.
 s11|Frutta di stagione e 8 mandorle|M|e|2||frutta150 mandorle10|Taglia la frutta e servi con le mandorle.
-s12|Frutti di bosco|M|e|2||bosco150|Sciacquali appena prima di mangiarli.`.split('\n');
+s12|Frutti di bosco|M|e|2||bosco150|Sciacquali appena prima di mangiarli.
+n41|Pane con burro d'arachidi e confettura|K||5||pane50 arachidi20 marmellata15 frutta150|Tosta il pane e spalma prima il burro d'arachidi, poi la confettura./Accompagna con la frutta.
+n42|Yogurt greco con burro d'arachidi, confettura e gallette|K||5||gallette25 greco150 arachidi15 marmellata15|Sciogli il burro d'arachidi con un cucchiaio di yogurt, poi mescolalo al resto./Completa con la confettura e le gallette sbriciolate.
+n43|Baked oats con burro d'arachidi e confettura|K||30||avena50 banana100 latte90 lievito arachidi15 marmellata15|Schiaccia la banana e mescolala con avena, latte e un cucchiaino raso di lievito a testa./Versa metà impasto in una cocotte, metti al centro burro d'arachidi e confettura e copri con il resto./Cuoci a 180 °C per 20-25 minuti e lascia intiepidire: il ripieno scotta.
+n44|Gallette con burro d'arachidi e banana|K||5||gallette35 arachidi20 banana150 cannella|Spalma il burro d'arachidi sulle gallette./Copri con la banana a rondelle e un pizzico di cannella.
+s13|Galletta con burro d'arachidi e confettura|M||2||gallette10 arachidi10 marmellata10|Spalma il burro d'arachidi sulla galletta e completa con la confettura.
+s14|Mela con burro d'arachidi|M||2||mela150 arachidi15|Taglia la mela a spicchi e intingila nel burro d'arachidi.
+s15|Yogurt greco con burro d'arachidi e confettura|M||2||greco100 arachidi10 marmellata10|Mescola lo yogurt con il burro d'arachidi e completa con la confettura.
+tm1|Ceci e piattoni al pomodoro con basmati|L|e|35|p|basmati80 ceci150 fagiolini150 passata150 aglio1 basilico|Scalda la passata con aglio e olio per 10 minuti./Unisci i fagiolini, meglio se piattoni, a pezzi e cuoci col coperchio 15 minuti, finché sono teneri. Allunga con acqua se asciuga./Aggiungi i ceci per 5 minuti e servi con il riso lessato e il basilico.
+tm2|Pasta con ragù di lenticchie e rucola|L||30|p|pasta80 lenticchie150 passata120 rucola50 carote40 sedano30 cipolla.25 aglio1 rosmarino|Rosola cipolla, carota, sedano e aglio tritati con l'olio e il rosmarino./Aggiungi lenticchie e passata e cuoci 15 minuti./Condisci la pasta e unisci la rucola a fuoco spento.
+tm3|Pasta con piselli e crema di limone e noci|L|e|20|p|pasta80 piselli150 noci10 limone.5 basilico aglio.5 insalata80|Lessa la pasta e aggiungi i piselli negli ultimi 5 minuti./Frulla noci, basilico, aglio, olio, succo e scorza di limone non trattato con poca acqua di cottura./Condisci fuori dal fuoco e servi con l'insalata.
+tm4|Pasta con pomodorini arrosto, feta e mandorle|F|e|35|p|pasta80 feta100 pomodorini200 mandorle10 basilico|Condisci i pomodorini con l'olio e cuocili in forno a 195 °C per 25 minuti./Lessa la pasta e tieni da parte un po' d'acqua di cottura./Mescola con pomodorini, feta sbriciolata, mandorle tritate e basilico, allungando con l'acqua.
+tm5|Pasta con crema di cavolo nero, alici e olive|P|i|25||pasta80 cavolonero200 alici150 olive15 aglio1|Togli la costa al cavolo nero, lessalo 5 minuti e cuoci la pasta nella stessa acqua./Frulla il cavolo con olive, aglio e metà dell'olio. Sala poco: le olive sono già saporite./Cuoci le alici in padella con il resto dell'olio per 3-4 minuti e uniscile alla pasta con la crema.
+tm6|Pasta al tonno con pomodorini a crudo|P|e|15|p|pasta80 tonno70 pomodorini200 olive15 capperi origano basilico|Lessa la pasta./Frulla a scatti pomodorini, tonno, olive, capperi, erbe e olio: il sale non serve./Condisci la pasta calda, oppure falla raffreddare per portarla via.
+tm7|Udon al burro d'arachidi con edamame e verdure di stagione|L||15|p|udon80 edamame100 arachidi15 carote100 broccoli/zucchine120 soia aglio.5 zenzero peperoncino|Mescola burro d'arachidi, salsa di soia, aglio e zenzero grattugiati, peperoncino e 2 cucchiai d'acqua calda./Salta le verdure a pezzetti con l'olio per 8 minuti e unisci gli edamame per altri 3./Lessa gli udon, scolali e condisci tutto con la salsa.
+tm8|Crema di zucca e patate allo zenzero con crescenza|F|i|45||patate200 zucca250 crescenza100 aglio1 zenzero rosmarino cannella|Cuoci la zucca a pezzi in forno a 190 °C, coperta, per 25 minuti./Intanto rosola aglio e zenzero con l'olio, aggiungi le patate a dadini e falle abbrustolire. Copri d'acqua e cuocile finché sono tenere./Unisci la zucca per 10 minuti, frulla con un pizzico di cannella e servi con la crescenza.
+tm9|Riso saltato all'orientale con uova|U|i|30|p|basmati80 uova2 porri80 carote80 broccoli100 zenzero aglio.5 soia peperoncino|Sciacqua bene il riso, lessalo e sgranalo./Salta porri, carote e broccoli a pezzetti con olio, aglio e zenzero per 8-10 minuti./Spingi le verdure di lato, strapazza le uova finché sono ben rapprese, poi unisci riso, soia e peperoncino.
+tm10|Couscous con pesto, pomodorini e tonno|P|e|10|p|couscous80 tonno70 pomodorini200 pesto20|Copri il couscous con pari volume d'acqua bollente e aspetta 5 minuti./Sgranalo con l'olio e il pesto./Unisci pomodorini a metà e tonno.
+tm11|Dal di lenticchie speziato con basmati e verdure di stagione|L||30|p|basmati80 lenticchie150 spinaci/zucchine150 cipolla.25 aglio1 zenzero curry cumino peperoncino|Rosola cipolla, aglio e zenzero tritati con l'olio, poi unisci le spezie per un minuto./Aggiungi le verdure e le lenticchie con un bicchiere d'acqua e cuoci 12-15 minuti, finché è cremoso./Servi con il riso lessato.
+tm12|Pastina in crema di zucca con funghi e taleggio|F|i|45||pasta80 zucca250 funghi80 taleggio50 bietole60 cipolla.25 aglio.5 zenzero soia|Stufa la cipolla con metà dell'olio, unisci la zucca a pezzi e poca acqua e cuoci col coperchio 25 minuti./Intanto salta i funghi con il resto dell'olio, aglio, zenzero e un goccio di soia./Frulla la zucca, allungala con acqua calda e cuocici la pastina, unendo le bietole negli ultimi 5 minuti./Completa con i funghi e il taleggio a pezzetti, che si scioglie da solo.
+ap1|Udon con gamberi e verdure di stagione|P||25|p|udon80 gamberi150 carote80 porri/zucchine100 arachidi5 miele5 soia aglio.5 zenzero peperoncino|Mescola soia, burro d'arachidi, miele, peperoncino e 2 cucchiai d'acqua./Salta le verdure a listarelle con l'olio per 8 minuti e mettile da parte. Nella stessa padella cuoci gamberi, aglio e zenzero per 3-4 minuti, finché i gamberi sono rosa e opachi./Lessa gli udon, unisci tutto con la salsa e fai ridurre un minuto.
+ap2|Riso saltato al kimchi con uova|U||30|p|basmati80 uova2 kimchi50 cappuccio150 cipollotti30 aglio1 gochujang soia sesamo|Lessa il riso, scolalo e allargalo su un piatto ad asciugare./Rosola aglio e cipollotti con l'olio, poi aggiungi cavolo e kimchi a striscioline per 8 minuti. Unisci soia e gochujang./Aggiungi il riso e saltalo a fuoco vivo 2-3 minuti, finché diventa croccante./Cuoci le uova in padella e servile sopra, con cipollotto e sesamo.
+ap3|Dan dan noodles con ragù di manzo e verdure di stagione|R||25||noodles80 macinato100 spinaci/zucchine150 cipollotti30 tahina15 soia aglio1 zenzero peperoncino sesamo|Rosola bene il macinato con metà dell'olio, finché non è più rosa. Unisci cipollotti, aglio, zenzero e un cucchiaio di soia./Cuoci le verdure in un'altra padella con il resto dell'olio./Mescola tahina, soia, peperoncino, sesamo e poca acqua di cottura calda./Lessa i noodles, condiscili con la salsa e completa con ragù e verdure.
+ap4|Tteokbokki piccanti con uova e cavolo|U||40||tteok150 uova2 cappuccio120 cipollotti60 gochujang soia aglio1 sesamo|Tieni gli gnocchi di riso in ammollo 20 minuti. Intanto lessa le uova 9 minuti e sbucciale./Mescola un cucchiaino di gochujang, soia e aglio tritato con un bicchiere d'acqua: è piccante, regolati./Cuoci gli gnocchi in padella con salsa, olio e cavolo a strisce per 10-12 minuti, aggiungendo acqua se serve./Unisci i cipollotti per 5 minuti e servi con uova e sesamo.
+ap5|Ramen veloce alla soia con macinato e uovo|R|i|45||noodles80 macinato70 uova1 carote100 sedano50 spinaci80 cipollotti30 cipolla.25 soia aglio1 zenzero sesamo|Fai bollire carote, sedano, cipolla e metà di aglio e zenzero in 500 ml d'acqua a testa per 30 minuti./Intanto rosola bene il macinato con l'olio, unisci il resto di aglio e zenzero e sfuma con la soia. Lessa l'uovo 9 minuti./Insaporisci il brodo con la soia, scalda gli spinaci nel brodo per 2 minuti e lessa i noodles a parte./Metti nella ciotola noodles, brodo con le verdure, macinato, uovo a metà, cipollotti e sesamo.
+ap6|Tofu alla coreana con basmati e verdure di stagione|L||30|p|basmati80 tofu100 broccoli/zucchine200 cipollotti20 gochujang agave5 soia sesamo|Lessa il riso./Asciuga il tofu a cubetti e rosolalo con metà dell'olio finché è dorato, poi toglilo. Cuoci le verdure nella stessa padella con il resto dell'olio per 8-10 minuti./Scalda soia, un cucchiaino di gochujang, agave e 2 cucchiai d'acqua, poi rigiraci il tofu./Servi tutto sul riso con cipollotti e sesamo.
+ap7|Pasta con crema di sesamo, tofu croccante e verdure di stagione|L||25|p|pasta80 tahina20 tofu100 spinaci/zucchine150 cipollotti20 limone.25 soia aglio.5 zenzero peperoncino sesamo|Sbriciola il tofu ben asciutto e rosolalo con metà dell'olio per 8-10 minuti, finché è croccante. Sfuma con un goccio di soia./Cuoci le verdure in padella con il resto dell'olio finché sono tenere./Mescola tahina, un cucchiaio di soia, limone, aglio e zenzero grattugiati e peperoncino. Allunga con acqua di cottura calda, poca alla volta, fino a una crema liscia./Scola la pasta nella crema, unisci le verdure e completa con tofu, cipollotti e sesamo.`.split('\n');
 /* a/b200 fra gli ingredienti: verdura a in autunno-inverno, b in primavera-estate */
 const mk=e=>RAW.map(l=>{
  const[id,n,g,s,t,p,i,st]=l.split('|');
  const ing=i.split(' ').map(x=>{const[,a,b,q]=x.match(/^([a-z]+)(?:\/([a-z]+))?([\d.]*)$/),k=e&&b||a;return{k,n:CAT[k].n,q:+q||0,u:CAT[k].u,...(b?{alt:1}:{})}});
  if(!'KM'.includes(g))ing.push({k:'olio',n:CAT.olio.n,q:10,u:'g'});
  return{id,n,g,s,t:+t,p:!!p,ing,st:st.split('/')}});
+/* ricette riprese e riproporzionate dai video di questi autori */
+const AU={tm:['Tir Magno','tirmagno'],ap:['Alessio Pellizzoni','alessio.pellizzoni']},by=id=>AU[id.slice(0,2)];
+const SRC=Object.fromEntries('tm1 7230491018351660315|tm2 7368425032055311648|tm3 7360651928444996896|tm4 7511675497793785110|tm5 7423336430811761953|tm6 7280511276340628768|tm7 7302024292269559072|tm8 7424551718446189856|tm9 7462337616394997014|tm10 6999707692478647558|tm11 7476076413334850838|tm12 7428253769030323488|ap1 7342931294310894880|ap2 7427821130813050144|ap3 7553252285980216598|ap4 7434521437076983072|ap5 7473109763874622742|ap6 7517335290558663958|ap7 7553252285980216598'.split('|').map(x=>x.split(' ')));
 const BASE=mk(0),BASE_E=mk(1);
-/* piatti ritirati su richiesta (carne bianca e carne rossa non macinata): restano solo per mostrare i giorni passati */
-const OUT=new Set('b1 b2 b3 b4 b5 b6 b7 b8 n16 c6 r1 r3 r4 r5 r6'.split(' ')),gone=id=>OUT.has(id)&&!ST.ric[id];
+/* piatti ritirati su richiesta (carne bianca, carne rossa non macinata, tteokbokki): restano solo per mostrare i giorni passati */
+const OUT=new Set('b1 b2 b3 b4 b5 b6 b7 b8 n16 c6 r1 r3 r4 r5 r6 ap4'.split(' ')),gone=id=>OUT.has(id)&&!ST.ric[id];
 
 /* ---------- Utilità ---------- */
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -374,11 +411,12 @@ const today=()=>key(new Date()),dow=k=>(dt(k).getDay()+6)%7,mon=k=>add(k,-dow(k)
 const nice=k=>{const d=dt(k);return d.getDate()+' '+MM[d.getMonth()]};
 const SL=['k','p','c'],SA=['k','a','p','b','c'],SN={k:'Colazione',a:'Spuntino di metà mattina',p:'Pranzo',b:'Spuntino del pomeriggio',c:'Cena'};
 const main=s=>'pc'.includes(s[1]),kind=s=>s[1]==='k'?'K':main(s)?'':'M';
-const FL={G:'Glutine',L:'Latte e derivati',N:'Frutta a guscio',E:'Uova',S:'Pesce',M:'Crostacei e molluschi',O:'Soia'};
-const EX={O:'soia tofu tempeh edamame miso',G:'farina spaghetti penne fusilli tagliatelle lasagne gnocchi piadina pizza bulgur cracker crackers seitan',L:'panna burro parmigiano grana pecorino formaggio gorgonzola provola scamorza mascarpone stracchino fontina pesto',N:'nocciole pistacchi anacardi pinoli pesto',E:'uovo maionese',S:'tonno acciughe trota branzino pesce',M:'cozze vongole calamari polpo',C:'prosciutto speck salsiccia pancetta vitello bresaola salame agnello coniglio'};
+const FL={G:'Glutine',L:'Latte e derivati',N:'Frutta a guscio',E:'Uova',S:'Pesce',M:'Crostacei e molluschi',O:'Soia',H:'Arachidi'};
+const EX={O:'soia tofu tempeh edamame miso',G:'gochujang farina spaghetti penne fusilli tagliatelle lasagne gnocchi piadina pizza bulgur cracker crackers seitan',L:'panna burro parmigiano grana pecorino formaggio gorgonzola provola scamorza mascarpone stracchino fontina pesto',N:'nocciole pistacchi anacardi pinoli pesto',E:'uovo maionese',S:'tonno acciughe trota branzino pesce',M:'cozze vongole calamari polpo',C:'prosciutto speck salsiccia pancetta vitello bresaola salame agnello coniglio'};
 const EV='pomodori pomodoro bietole cavolfiore asparagi carciofi rucola lattuga porri cavolo minestrone verdure verdura indivia cicoria',EC='spaghetti penne fusilli tagliatelle lasagne gnocchi piadina bulgur mais miglio';
-function scan(ing){const o={a:'',v:0,c:0};for(const x of ing){let c=x.k&&CAT[x.k];if(!c){const k=Object.keys(CAT).find(k=>hit(x.n,words(CAT[k].n)[0]));if(k){c=CAT[k];x.w=c.w;x.j=k}
- for(const f in EX)if(EX[f].split(' ').some(w=>hit(x.n,w)))o.a+=f;if(EV.split(' ').some(w=>hit(x.n,w))){o.v=1;x.w??='o'}if(EC.split(' ').some(w=>hit(x.n,w))){o.c=1;x.w??='c'}}
+const PN=/arachid|nocciolin/;
+function scan(ing){const o={a:'',v:0,c:0};for(const x of ing){let c=x.k&&CAT[x.k];if(!c){const H=PN.test(norm(x.n)),nm=H?norm(x.n).replace(/burro/,''):x.n;if(H)o.a+='H';const k=H&&!/olio/.test(nm)?'arachidi':Object.keys(CAT).find(k=>k!=='arachidi'&&hit(nm,words(CAT[k].n)[0]));if(k){c=CAT[k];x.w=c.w;x.j=k}
+ for(const f in EX)if(EX[f].split(' ').some(w=>hit(nm,w)))o.a+=f;if(EV.split(' ').some(w=>hit(x.n,w))){o.v=1;x.w??='o'}if(EC.split(' ').some(w=>hit(x.n,w))){o.c=1;x.w??='c'}}
  if(c){o.a+=c.a;if(c.t==='v')o.v=1;if(c.t==='c')o.c=1}}return o}
 
 /* ---------- Stato e salvataggio ---------- */
@@ -416,8 +454,8 @@ function cover(r,box){let t=0,o=0;for(const i of r.ing)if(CAT[i.k]?.t==='v'&&i.q
 function rank(r,box){if(!box.length)return 0;let x=Math.round(cover(r,box)*4)/4+(box.includes('patate')&&r.ing.some(i=>i.k==='patate')?.25:0);const c=box.filter(k=>CH.includes(k));if(r.g==='F'&&c.length)x+=r.ing.some(i=>c.includes(i.k))?3:0;return x}
 /* svuota frigo: w.casa=[{k,n,q,u,p}], q quantità se scritta, p da finire presto */
 const ALIAS={pomodori:'pomodorini',pomodoro:'pomodorini',arancia:'arancia',macinato:'macinato',carne:'macinato',hamburger:'macinato',lattuga:'insalata',misticanza:'insalata',tofu:'tofu',riso:'riso',mirtilli:'bosco',lamponi:'bosco',fragole:'frutta',spaghetti:'pasta',penne:'pasta',fusilli:'pasta',gamberetti:'gamberi',champignon:'funghi',stracchino:'crescenza',yogurt:'yogurt',mandarino:'mandarini',cavolo:'cappuccio',erbette:'bietole'};
-function which(t){const a=words(t).filter(w=>!['fresco','fresca','freschi','surgelati','surgelato','naturale','barattolo','scatola','bianco','secchi','integrale'].includes(w)||w==='secchi'&&/pomodor/i.test(t));if(!a.length)return null;if(a.length===1&&ALIAS[a[0]])return ALIAS[a[0]];
- let b=null,bs=-9;for(const k in CAT){if(k.startsWith('x:'))continue;const n=CAT[k].n.replace(/\(.*/,''),W=words(n),m=a.filter(w=>hit(n,w)).length;if(m<a.length)continue;const sc=m*3-W.length+(hit(W[0]||'',a[0])?1:0);if(sc>bs){bs=sc;b=k}}return b}
+function which(t){if(PN.test(norm(t))&&!/olio/i.test(t))return'arachidi';const a=words(t).filter(w=>!['fresco','fresca','freschi','surgelati','surgelato','naturale','barattolo','scatola','bianco','secchi','integrale'].includes(w)||w==='secchi'&&/pomodor/i.test(t));if(!a.length)return null;if(a.length===1&&ALIAS[a[0]])return ALIAS[a[0]];
+ let b=null,bs=-9;for(const k in CAT){if(k.startsWith('x:')||k==='arachidi')continue;const n=CAT[k].n.replace(/\(.*/,''),W=words(n),m=a.filter(w=>hit(n,w)).length;if(m<a.length)continue;const sc=m*3-W.length+(hit(W[0]||'',a[0])?1:0);if(sc>bs){bs=sc;b=k}}return b}
 const has=(r,k)=>r.ing.some(i=>(i.k||i.j)===k);
 const cveg=w=>(w.casa||[]).filter(c=>c.k&&BX[c.k]&&BX[c.k].c!=='-').map(c=>c.k);
 /* assegna le verdure della cassetta ai piatti che le possono cambiare, usando prima quelle meno usate; nessuna oltre 4 volte a settimana */
@@ -511,7 +549,7 @@ function plan(x,upto){const F=fc(x),T=today(),key0=x==='pane'?'pane':'lattev',ca
   const n=Math.ceil(u.q/cap-.2)||1,mk=d>T?add(d,-1):T;makes.push({mk,N:d,n,w:u.n});rem=cap*n-u.q;e=add(mk,dur)}
  return{makes,lev,exp}}
 const homeIn=(x,k)=>plan(x,add(k,6)).makes.filter(m=>m.N>=k).reduce((a,m)=>a+m.n,0);
-const RID=new Set('olio noci mandorle cremamand pesto tahina avocado agave miele marmellata semi'.split(' '));
+const RID=new Set('olio noci mandorle cremamand arachidi pesto tahina avocado agave miele marmellata semi'.split(' '));
 const light=(r,i)=>{const k=i.k||i.j,x=i.q*.7;return r.g==='M'||i.u!=='g'||!(CAT[k]?.t==='c'||RID.has(k)||i.w==='c')?i.q:x<20?Math.round(x):Math.round(x/5)*5};
 const nl=n=>Math.min(pref().lg,n),qty=(r,i,n)=>i.q*(n-nl(n))+light(r,i)*nl(n);
 const ppl=(w,s)=>w.osp?.[s]||pref().per;
@@ -647,7 +685,7 @@ preferenze(){const P=pref();$('head').innerHTML=`<div><h1>Preferenze</h1><p>Impo
  <div><h3>Escludi ricette con</h3>${Object.entries(FL).map(([k,n])=>`<label class="ck"><input type="checkbox" id="al${k}" data-al="${k}" ${P.senza.includes(k)?'checked':''}>${n}</label>`).join('')}<p>Il filtro guarda gli ingredienti delle ricette. Se hai un'allergia, controlla sempre le etichette.</p></div>
  <div><h3>Fatti in casa</h3><p>Pane e latte vegetale: ricetta, quantità e promemoria.</p><div class="row" style="margin-top:8px"><button data-act="home" data-x="pane">Pane</button><button data-act="home" data-x="latte">Latte</button></div></div>
  <div><h3>Pasti da programmare</h3><table><tr><th></th>${SL.map(s=>`<th class="c">${SN[s]}</th>`).join('')}</tr>${GG.map((g,d)=>`<tr><th>${g}</th>${SL.map(s=>`<td><label><input type="checkbox" id="off${d+s}" data-off="${d+s}" aria-label="${g}, ${SN[s]}" ${P.off.includes(d+s)?'':'checked'}></label></td>`).join('')}</tr>`).join('')}</table><p>Togli la spunta ai pasti che fai sempre fuori casa.</p><label class="ck" style="margin-top:8px"><input type="checkbox" id="sp" ${P.sp?'checked':''}>Programma anche gli spuntini</label></div></div>`}};
-function list(q,f,act,extra=''){const P=pref(),ws=words(q);let a=all().filter(r=>!gone(r.id)).filter(r=>f==='my'?r.my:f==='no'?P.no.includes(r.id):f==='PC'?!'KM'.includes(r.g):!f||r.g===f).filter(r=>ws.every(w=>[r.n,...r.ing.map(i=>i.n)].some(n=>words(n).some(x=>x.startsWith(stem(w))))));
+function list(q,f,act,extra=''){const P=pref(),ws=words(q);let a=all().filter(r=>!gone(r.id)).filter(r=>f==='my'?r.my:f==='no'?P.no.includes(r.id):f==='PC'?!'KM'.includes(r.g):!f||r.g===f).filter(r=>ws.every(w=>[r.n,SRC[r.id]?by(r.id)[0]:'',...r.ing.map(i=>i.n)].some(n=>words(n).some(x=>x.startsWith(stem(w))))));
  if(act==='pick')a=a.filter(r=>fits(r,P));
  return a.length?`<div class="grid">${a.map(r=>{const no=P.no.includes(r.id),bad=!fits(r,P);return`<button class="m ${act==='rec'&&(no||bad)?'off':''}" data-act="${act}" data-id="${esc(r.id)}" ${extra}>${plate(r)}<span><b>${esc(r.n)}</b><small>${G[r.g]}, ${r.t} min</small><small>${no?'Nascosta dal menu':bad?'Esclusa dalle preferenze':!whole(r)?'Da completare':S[r.s]}</small></span></button>`}).join('')}</div>`:`<p>${f==='my'&&!q?'Non hai ancora aggiunto ricette.':'Nessuna ricetta trovata.'}</p>`}
 function shop(){const w=week(wk),o={},t=today();for(const s in w.m){if(onlyLeft&&wk===mon(t)&&add(wk,+s[0])<t)continue;const r=at(w,s);if(!r)continue;scan(r.ing);const n=ppl(w,s);for(const i of r.ing){const id=(i.k||norm(i.n).trim())+'|'+i.u,x=o[id]??={id,n:i.n,u:i.u,q:0,w:(w.box||[]).includes(i.k||i.j)?'z':i.k?CAT[i.k].w:i.w||'x'};x.q+=qty(r,i,n)}}
@@ -665,7 +703,7 @@ const show=h=>{dlg.innerHTML=`<div class="dl">${X}${h}</div>`;if(!dlg.open)dlg.s
 const ingOf=(r,t)=>r.ing.filter(i=>(CAT[i.k]?.t)===t).map(i=>i.n.replace(/ \(.*| in barattolo.*/,'').toLowerCase()).join(', ');
 function body(r){const n=pref().per,p=[['Verdura','v'],['Cereali o patate','c'],['Proteine','p'],['Frutta','f']].map(([l,t])=>[l,ingOf(r,t)]).filter(x=>x[1]);
  return`<div class="top">${plate(r)}<div><h2>${esc(r.n)}</h2><p>${G[r.g]}, ${r.t} minuti. ${S[r.s]}.</p>${p.length?`<ul>${p.map(([l,x])=>`<li><b>${l}:</b> ${esc(x)}</li>`).join('')}</ul>`:''}</div></div>`}
-const more=(r,n=pref().per)=>{scan(r.ing);const L=r.g==='M'?0:nl(n),c=L&&L<n?r.ing.filter(i=>light(r,i)!==i.q):[];return`<div class="two"><div><h3>Per ${n===1?'1 persona':n+' persone'}</h3><ul>${r.ing.map(i=>`<li><span>${esc(i.n)}</span><em>${nq({...i,q:qty(r,i,n)},1)}</em></li>`).join('')}</ul>${L?`<p style="color:var(--soft)">${L===n?n===1?'Porzione leggera.':'Porzioni leggere.':`Nel piatto leggero: ${c.map(i=>esc(i.n.toLowerCase())+' '+nq({...i,q:light(r,i)},1)).join(', ')}. Negli altri: ${c.map(i=>nq(i,1)).join(', ')}.`}</p>`:''}</div><div><h3>Preparazione</h3><ol>${r.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${r.tip?`<p class="msg">${esc(r.tip)}</p>`:''}</div></div>`};
+const more=(r,n=pref().per)=>{scan(r.ing);const L=r.g==='M'?0:nl(n),c=L&&L<n?r.ing.filter(i=>light(r,i)!==i.q):[];return`<div class="two"><div><h3>Per ${n===1?'1 persona':n+' persone'}</h3><ul>${r.ing.map(i=>`<li><span>${esc(i.n)}</span><em>${nq({...i,q:qty(r,i,n)},1)}</em></li>`).join('')}</ul>${L?`<p style="color:var(--soft)">${L===n?n===1?'Porzione leggera.':'Porzioni leggere.':`Nel piatto leggero: ${c.map(i=>esc(i.n.toLowerCase())+' '+nq({...i,q:light(r,i)},1)).join(', ')}. Negli altri: ${c.map(i=>nq(i,1)).join(', ')}.`}</p>`:''}</div><div><h3>Preparazione</h3><ol>${r.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${r.tip?`<p class="msg">${esc(r.tip)}</p>`:''}${SRC[r.id]?`<p style="margin-top:14px;color:var(--soft)">${r.id==='ap7'?'La crema riprende la salsa al sesamo dei dan dan noodles':'Adattata da una ricetta'} di ${by(r.id)[0]}. <a style="color:inherit" target="_blank" rel="noopener" href="https://www.tiktok.com/@${by(r.id)[1]}/video/${SRC[r.id]}">Guarda il video</a></p>`:''}</div></div>`};
 function meal(s){const w=week(wk),r=at(w,s),pin=w.pin.includes(s);
  show(`<p style="color:var(--soft)">${GG[s[0]]} ${nice(add(wk,+s[0]))}, ${SN[s[1]].toLowerCase()}</p>${r?body(r):`<h2 style="margin:8px 0 18px">${w.m[s]==='-'?'Mangi fuori casa':'Nessuna ricetta adatta'}</h2>`}<div class="row">${r?`<button class="pri" data-act="swap" data-s="${s}">Cambia</button>`:''}<button data-act="choose" data-s="${s}">Scegli io</button>${r?`<button data-act="pin" data-s="${s}" aria-pressed="${pin}">${pin?'Sblocca':'Blocca'}</button><button data-act="out" data-s="${s}">Mangio fuori</button>`:''}</div>${r?`<label style="display:block;max-width:240px;margin-top:18px">Persone per questo pasto<select id="osp" data-s="${s}">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>`<option ${n===ppl(w,s)?'selected':''}>${n}</option>`).join('')}</select></label>`+((w.fatto||[]).includes('t'+s+r.id)?'<p class="msg" style="margin-top:16px">Una parte è già pronta dal meal prep: '+esc((PREP[r.id]?.[0]||'colazione preparata in anticipo').toLowerCase())+'.</p>':'')+more(r,ppl(w,s)):''}`)}
 function choose(s){show(`<h2>Scegli per ${GG[s[0]].toLowerCase()}, ${SN[s[1]].toLowerCase()}</h2><label style="display:block;margin:16px 0">Cerca<input id="pq" type="search" data-s="${s}" placeholder="Nome o ingrediente"></label><div id="plist">${plist('',s)}</div>`)}
